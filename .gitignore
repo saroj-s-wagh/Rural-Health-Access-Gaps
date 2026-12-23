@@ -1,0 +1,10 @@
+# Large or regenerated data files stay out of git
+data/raw/*
+data/staging/*
+!data/raw/.gitkeep
+!data/staging/.gitkeep
+output/
+*.duckdb
+*.pbix.bak
+__pycache__/
+.venv/

@@ -1,0 +1,15 @@
+check_name,failed_rows,threshold,status
+Closures loaded (0 = closure list still empty),1,0,FAIL
+Hospitals matched by nearest centroid (review),163,150,FAIL
+Hospitals without ZIP coordinates,136,50,FAIL
+Hospitals without county,30,10,FAIL
+Nearest ED over 150 miles (outlier review),5,30,WARN
+Closures without county match,0,0,PASS
+"Counties loaded (expect ~3,140+ incl. PR)",0,0,PASS
+Counties without ACS demographics,0,5,PASS
+Counties without RUCC code,0,80,PASS
+Counties without centroid,0,0,PASS
+HPSA rows without designation date,0,0,PASS
+HPSA scores outside 0-26,0,0,PASS
+Hospital ZIP outside its own state (bad ZIP?),0,10,PASS
+Percent fields outside 0-100,0,0,PASS
