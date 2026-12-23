@@ -69,6 +69,7 @@ AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN TRAN;
+        DELETE dw.fact_block_group_access;
         DELETE dw.fact_county_access;
         DELETE dw.fact_hospital_closure;
         DELETE dw.fact_hpsa_designation;
@@ -168,7 +169,9 @@ BEGIN
 END;
 GO
 
-/* ---------- 4. dim_hospital: dedupe, geocode by ZIP centroid, match county ---------- */
+/* ---------- 4. dim_hospital: dedupe, correct the ER list, locate, match county ----------
+   er_corrections: 'mark_er' = CMS says "no emergency services" but there is an ER;
+   'add_er' = an open ER that is not in the CMS list. Location: hospital_locations, else ZIP centroid. */
 CREATE OR ALTER PROCEDURE etl.usp_load_dim_hospital
 AS
 BEGIN
@@ -189,6 +192,20 @@ BEGIN
                    ROW_NUMBER() OVER (PARTITION BY LTRIM(RTRIM(ccn)) ORDER BY hospital_name) AS rn
             FROM stg.hospital_general
             WHERE NULLIF(LTRIM(RTRIM(ccn)), '') IS NOT NULL
+            UNION ALL
+            SELECT LTRIM(RTRIM(ccn)), LEFT(LTRIM(RTRIM(hospital_name)), 200), LEFT(LTRIM(RTRIM(city)), 100),
+                   UPPER(LTRIM(RTRIM(state))), RIGHT('00000' + LEFT(LTRIM(RTRIM(zip)), 5), 5),
+                   etl.fn_county_match_name(county_name), 'Added ER (not in CMS list)', NULL, 1, NULL, 1
+            FROM stg.er_corrections
+            WHERE action = 'add_er'
+        ), fix AS (
+            SELECT LTRIM(RTRIM(ccn)) AS ccn, action,
+                   TRY_CONVERT(DECIMAL(9,6), NULLIF(lat, '')) AS lat, TRY_CONVERT(DECIMAL(9,6), NULLIF(lon, '')) AS lon
+            FROM stg.er_corrections
+        ), loc AS (
+            SELECT LTRIM(RTRIM(ccn)) AS ccn, location_source,
+                   TRY_CONVERT(DECIMAL(9,6), lat) AS lat, TRY_CONVERT(DECIMAL(9,6), lon) AS lon
+            FROM stg.hospital_locations
         ), z AS (
             SELECT LTRIM(RTRIM(geoid)) AS zip5,
                    TRY_CONVERT(DECIMAL(9,6), LTRIM(RTRIM(intptlat)))  AS lat,
@@ -197,18 +214,27 @@ BEGIN
         )
         INSERT dw.dim_hospital (ccn, hospital_name, city, state_abbr, zip5, county_fips, county_match_method,
                                 hospital_type, ownership, has_emergency, is_critical_access, counts_for_access,
-                                overall_rating, lat, lon, location)
+                                overall_rating, er_correction, location_source, lat, lon, location)
         SELECT h.ccn, h.hospital_name, h.city, h.state_abbr, h.zip5,
                m.county_fips, CASE WHEN m.county_fips IS NOT NULL THEN 'NAME' END,
-               h.hospital_type, h.ownership, h.has_emergency,
+               h.hospital_type, h.ownership,
+               CASE WHEN h.has_emergency = 1 OR fix.action IS NOT NULL THEN 1 ELSE 0 END,
                CASE WHEN h.hospital_type LIKE '%Critical Access%' THEN 1 ELSE 0 END,
                CASE WHEN h.hospital_type LIKE 'Acute Care Hospitals%'
                       OR h.hospital_type LIKE '%Critical Access%'
-                      OR h.hospital_type LIKE '%Rural Emergency%' THEN 1 ELSE 0 END,
-               h.overall_rating, z.lat, z.lon,
-               CASE WHEN z.lat IS NOT NULL THEN geography::Point(z.lat, z.lon, 4326) END
+                      OR h.hospital_type LIKE '%Rural Emergency%'
+                      OR fix.action = 'add_er' THEN 1 ELSE 0 END,
+               h.overall_rating, fix.action,
+               CASE WHEN fix.lat IS NOT NULL THEN 'address'
+                    WHEN loc.lat IS NOT NULL THEN loc.location_source
+                    WHEN z.lat IS NOT NULL   THEN 'zip' END,
+               p.lat, p.lon,
+               CASE WHEN p.lat IS NOT NULL THEN geography::Point(p.lat, p.lon, 4326) END
         FROM h
+        LEFT JOIN fix ON fix.ccn = h.ccn
+        LEFT JOIN loc ON loc.ccn = h.ccn
         LEFT JOIN z ON z.zip5 = h.zip5
+        CROSS APPLY (SELECT COALESCE(fix.lat, loc.lat, z.lat) AS lat, COALESCE(fix.lon, loc.lon, z.lon) AS lon) p
         LEFT JOIN etl.vw_county_name_lookup m
                ON m.state_abbr = h.state_abbr AND m.county_match_name = h.county_match_name
         WHERE h.rn = 1;
@@ -375,6 +401,61 @@ BEGIN
 END;
 GO
 
+/* ---------- 9. fact_block_group_access: distance from each neighborhood ----------
+   Connecticut block groups use the old counties, so they go to the nearest planning region.
+   2020 populations are scaled so each county adds up to its ACS total. */
+CREATE OR ALTER PROCEDURE etl.usp_build_block_group_access
+AS
+BEGIN
+    SET NOCOUNT ON; SET XACT_ABORT ON;
+    DECLARE @rows INT, @meters_per_mile FLOAT = 1609.344;
+    BEGIN TRAN;
+        WITH b AS (
+            SELECT RIGHT('00' + statefp, 2) + RIGHT('000' + countyfp, 3) + RIGHT('000000' + tractce, 6) + LTRIM(RTRIM(blkgrpce)) AS bg_id,
+                   RIGHT('00' + statefp, 2)                                AS state_fips,
+                   RIGHT('00' + statefp, 2) + RIGHT('000' + countyfp, 3)   AS raw_fips,
+                   CONVERT(INT, population)                                AS pop,
+                   geography::Point(CONVERT(FLOAT, latitude), CONVERT(FLOAT, longitude), 4326) AS location
+            FROM stg.block_group
+        )
+        INSERT dw.fact_block_group_access (bg_id, county_fips, population_2020, location)
+        SELECT b.bg_id, COALESCE(c.county_fips, n.county_fips), b.pop, b.location
+        FROM b
+        LEFT JOIN dw.dim_county c ON c.county_fips = b.raw_fips
+        OUTER APPLY (SELECT TOP (1) x.county_fips
+                       FROM dw.dim_county x
+                      WHERE c.county_fips IS NULL AND x.state_fips = b.state_fips
+                      ORDER BY x.centroid.STDistance(b.location)) n;
+        SET @rows = @@ROWCOUNT;
+
+        UPDATE f
+           SET nearest_ed_ccn = ne.ccn, nearest_ed_miles = ne.miles
+          FROM dw.fact_block_group_access f
+          CROSS APPLY (SELECT TOP (1) h.ccn, h.location.STDistance(f.location) / @meters_per_mile AS miles
+                         FROM dw.dim_hospital h
+                        WHERE h.counts_for_access = 1 AND h.has_emergency = 1
+                          AND h.location.STDistance(f.location) IS NOT NULL   -- lets the optimizer use the spatial index
+                        ORDER BY h.location.STDistance(f.location)) ne;
+
+        WITH acs AS (
+            SELECT county_fips, total_population,
+                   ROW_NUMBER() OVER (PARTITION BY county_fips ORDER BY acs_year DESC) AS rn
+            FROM dw.fact_county_demographics
+        ), t AS (
+            SELECT county_fips, SUM(CAST(population_2020 AS FLOAT)) AS pop
+            FROM dw.fact_block_group_access
+            GROUP BY county_fips
+        )
+        UPDATE f
+           SET est_population = f.population_2020 * CAST(acs.total_population AS FLOAT) / NULLIF(t.pop, 0)
+          FROM dw.fact_block_group_access f
+          JOIN t   ON t.county_fips = f.county_fips
+          JOIN acs ON acs.county_fips = f.county_fips AND acs.rn = 1;
+    COMMIT;
+    RETURN @rows;
+END;
+GO
+
 /* ---------- Orchestrator ---------- */
 CREATE OR ALTER PROCEDURE etl.usp_run_all
 AS
@@ -389,8 +470,9 @@ BEGIN
     EXEC etl.usp_run_step 'etl.usp_load_fact_hpsa';
     EXEC etl.usp_run_step 'etl.usp_load_fact_closures';
     EXEC etl.usp_run_step 'etl.usp_build_county_access';
+    EXEC etl.usp_run_step 'etl.usp_build_block_group_access';
 
-    SELECT TOP (9) step_name, status, rows_affected,
+    SELECT TOP (10) step_name, status, rows_affected,
            DATEDIFF(SECOND, started_at, finished_at) AS seconds
     FROM etl.load_log ORDER BY log_id DESC;
 END;

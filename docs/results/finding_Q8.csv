@@ -1,16 +1,16 @@
 county_name,rurality_group,total_population,access_gap_score,access_tier,rank_in_state
 Zapata County,"Nonmetro, metro-adjacent",13855,80.3,1 - Severe gap,1
-Brooks County,"Nonmetro, remote",6987,77.0,1 - Severe gap,2
-Duval County,"Nonmetro, remote",9824,75.4,1 - Severe gap,3
-Jim Hogg County,"Nonmetro, metro-adjacent",4797,75.2,1 - Severe gap,4
-Shelby County,"Nonmetro, remote",24108,74.7,1 - Severe gap,5
-Zavala County,"Nonmetro, remote",9532,73.4,1 - Severe gap,6
-Presidio County,"Nonmetro, remote",6043,73.1,1 - Severe gap,7
-Dimmit County,"Nonmetro, remote",8507,69.8,1 - Severe gap,8
-Pecos County,"Nonmetro, remote",14983,69.0,1 - Severe gap,9
-Robertson County,Metro,16973,68.9,1 - Severe gap,10
-Matagorda County,"Nonmetro, metro-adjacent",36274,68.2,1 - Severe gap,11
-Newton County,"Nonmetro, metro-adjacent",12193,68.1,1 - Severe gap,12
-Bowie County,Metro,92321,67.1,1 - Severe gap,13
-La Salle County,"Nonmetro, metro-adjacent",6946,65.6,1 - Severe gap,14
-Maverick County,Metro,57770,65.3,1 - Severe gap,15
+Brooks County,"Nonmetro, remote",6987,77.1,1 - Severe gap,2
+Duval County,"Nonmetro, remote",9824,76.5,1 - Severe gap,3
+Jim Hogg County,"Nonmetro, metro-adjacent",4797,75.5,1 - Severe gap,4
+Starr County,"Nonmetro, metro-adjacent",65809,74.3,1 - Severe gap,5
+Shelby County,"Nonmetro, remote",24108,74.2,1 - Severe gap,6
+Pecos County,"Nonmetro, remote",14983,73.9,1 - Severe gap,7
+Zavala County,"Nonmetro, remote",9532,73.7,1 - Severe gap,8
+Presidio County,"Nonmetro, remote",6043,73.2,1 - Severe gap,9
+Robertson County,Metro,16973,69.0,1 - Severe gap,10
+Bowie County,Metro,92321,68.7,1 - Severe gap,11
+Dimmit County,"Nonmetro, remote",8507,68.7,1 - Severe gap,11
+Webb County,Metro,267731,67.9,1 - Severe gap,13
+Newton County,"Nonmetro, metro-adjacent",12193,66.8,1 - Severe gap,14
+Trinity County,"Nonmetro, metro-adjacent",13850,66.4,1 - Severe gap,15

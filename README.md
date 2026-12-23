@@ -12,12 +12,14 @@ An end-to-end analytics project using only free federal data: a SQL data warehou
 
 From the first full run on real data. Details, tables and caveats: [docs/findings.md](docs/findings.md).
 
-- **About 1.3 million rural Americans live more than 30 miles from an emergency department** (straight line). In Alaska that is 63% of rural residents; in Nevada, Utah and Arizona between one in five and one in four.
-- **Remote rural residents live 65% farther from an ED than metro residents** (11.4 vs 6.9 miles, population-weighted).
-- **127 rural counties in 27 states are care deserts** (no ED within 30 miles plus a primary care shortage), home to about 1.29 million people. They have 2.6 points more uninsured residents and 2.2 points more seniors than other rural counties.
+- **About 400,000 rural Americans live more than 30 miles from an emergency department** (straight line, 0.9% of rural residents). In Alaska that is 29% of rural residents; in Nevada about 10% and in Arizona about 7%.
+- **Remote rural residents live almost twice as far from an ED as metro residents** (8.0 vs 4.3 miles on average).
+- **105 rural counties in 23 states are care deserts** (no ED within 30 miles of the county center, plus a primary care shortage). About 1.02 million people live in those counties, and about 254,000 of them are themselves more than 30 miles from an ED. On average these counties have 2.4 points more uninsured residents than other rural counties.
 - **92% of remote rural counties carry both primary care and mental health shortage designations**, compared with 71% of metro counties.
 - **Texas:** the South Texas border (Zapata, Brooks, Duval, Jim Hogg) has the state's largest access gaps.
 - Hospital closures are not loaded yet, so they are not reflected in these results.
+
+> **Corrected on December 23, 2026.** The first version said 1.3 million people and 127 counties. It counted everyone in a county whose center was more than 30 miles from an ED, and it used a hospital list that was missing some working ERs. People are now counted by neighborhood, with a corrected ER list. [What changed](docs/findings.md#what-changed-in-the-december-23-correction) · [How it is counted](docs/methodology.md#counting-people-more-than-30-miles-from-an-ed)
 
 ## Why it matters
 
@@ -25,14 +27,20 @@ About one in five Americans lives in a rural area. Hospital closures, provider s
 
 ## Data
 
-| Source | Publisher |
-|---|---|
-| Health Professional Shortage Areas (primary care, mental health) | HRSA |
-| Hospital General Information | CMS |
-| Rural Hospital Closures 2005 to present | UNC Sheps Center |
-| Rural-Urban Continuum Codes 2023 | USDA ERS |
-| American Community Survey 5-year 2019-2023 | U.S. Census Bureau |
-| County and ZIP Gazetteer files | U.S. Census Bureau |
+Each agency updates on its own schedule, so the data is a mix of years:
+
+| Source | Publisher | Year of the data |
+|---|---|---|
+| Hospital General Information (ER list) | CMS | October 2026 release, downloaded December 2026 |
+| Corrections to the ER list and hospital coordinates | This project ([data/reference](data/reference/)) | December 2026 |
+| Health Professional Shortage Areas (primary care, mental health) | HRSA | Downloaded December 2026 |
+| Population, income, uninsured, age 65+ (American Community Survey 5-year) | U.S. Census Bureau | 2019-2023 combined |
+| Where people live (block group centers of population) | U.S. Census Bureau | 2020 Census |
+| Rural-Urban Continuum Codes | USDA ERS | 2023 |
+| County and ZIP Gazetteer files | U.S. Census Bureau | 2024 |
+| Rural Hospital Closures 2005 to present | UNC Sheps Center | Not loaded yet |
+
+So the 400,000 compares ERs on the late 2026 list with where people lived in 2020, scaled to 2019-2023 county populations.
 
 Details, links and variable codes: [docs/data_sources.md](docs/data_sources.md). Methods and limitations: [docs/methodology.md](docs/methodology.md).
 
@@ -48,7 +56,7 @@ flowchart LR
     D --> G[Data quality checks]
 ```
 
-**Star schema:** `dim_county` is the conformed dimension, joined by `fact_county_demographics`, `fact_hpsa_designation`, `fact_hospital_closure` and `fact_county_access`, plus `dim_state`, `dim_year` and `dim_hospital`.
+**Star schema:** `dim_county` is the conformed dimension, joined by `fact_county_demographics`, `fact_hpsa_designation`, `fact_hospital_closure`, `fact_county_access` and `fact_block_group_access`, plus `dim_state`, `dim_year` and `dim_hospital`.
 
 ## SQL techniques shown
 
@@ -56,12 +64,12 @@ flowchart LR
 - Data cleaning with `TRY_CAST` / `TRY_CONVERT`, sentinel handling, deduplication with `ROW_NUMBER`
 - Pivoting a long-format source (RUCC) with conditional aggregation
 - Fuzzy-safe county name matching with a reusable SQL function (macro in DuckDB, scalar function in T-SQL), a uniqueness-checked lookup view, and a nearest-centroid fallback
-- Distance analysis: haversine great-circle distance and nearest-neighbour with `arg_min` (DuckDB); `geography::STDistance`, spatial index and `CROSS APPLY TOP (1)` (SQL Server)
+- Distance analysis: haversine great-circle distance and nearest-neighbour with `arg_min` (DuckDB), including about a billion block group to ER pairs in seconds by comparing unit vectors; `geography::STDistance`, spatial index and `CROSS APPLY TOP (1)` (SQL Server)
 - Window functions: `PERCENT_RANK`, `NTILE`, `RANK`, running totals
 - Composite index (Access Gap Score) built from percentile ranks
 - Automated data quality checks with PASS / WARN / FAIL thresholds
 
-The same logic is written twice: `sql/duckdb/` (runs in Colab) and `sql/` (T-SQL for SQL Server). The DuckDB build is the one used for the published numbers.
+The same logic is written twice: `sql/duckdb/` (runs in Colab) and `sql/` (T-SQL for SQL Server). The DuckDB build is the one used for the published numbers. The SQL Server version of the December 23 correction has not been run on a server yet.
 
 ## Interactive dashboard
 
@@ -78,7 +86,7 @@ Seven pages: National overview, Hospital closures, Provider shortages, Who is af
 ### Option A: Google Colab + DuckDB (no install, works on an iPad)
 
 1. In Colab run `scripts/download_data.py` and save the `data/staging/*.csv` files to Google Drive at `MyDrive/rural-health-data/staging/`. Fill in the Sheps Center closure list first (see [docs/data_sources.md](docs/data_sources.md)).
-2. Open [`notebooks/colab_duckdb_pipeline_v9.ipynb`](notebooks/colab_duckdb_pipeline_v9.ipynb) in Colab (File > Upload notebook) and tap **Runtime > Run all**.
+2. Open [`notebooks/colab_duckdb_pipeline_v10.ipynb`](notebooks/colab_duckdb_pipeline_v10.ipynb) in Colab (File > Upload notebook) and tap **Runtime > Run all**.
 3. It loads the CSVs, builds the star schema, runs the logged ETL, the data quality checks and the findings queries, and writes to `MyDrive/rural-health-data/powerbi_export/`: 7 CSVs for Power BI, `qa/` results, and the `rural_health.duckdb` database.
 
 Same thing on a laptop: `pip install -r scripts/requirements.txt`, then `python scripts/duckdb_pipeline.py` (writes to `output/`).
@@ -109,7 +117,7 @@ rural-health-access-gaps/
 ├── data/
 │   ├── raw/            downloads (git-ignored)
 │   ├── staging/        clean CSVs loaded into the stg schema (git-ignored)
-│   └── reference/      manual inputs (closure list)
+│   └── reference/      closure list, ER corrections, hospital coordinates
 ├── scripts/            download / extract, DuckDB pipeline runner, notebook builder
 ├── notebooks/          Colab notebook (DuckDB, main) and Azure SQL notebook (reference)
 ├── sql/
@@ -121,7 +129,7 @@ rural-health-access-gaps/
 
 ## Limitations
 
-Distances are straight-line from county centroids to hospital ZIP centroids, so they understate drive time, most in very large areas such as Alaska. Hospital closures are not loaded yet. HPSA flags mark a whole county even when a designation covers only part of it. The Access Gap Score is a transparent, equal-weight composite built for this project, not an official federal index. See [docs/methodology.md](docs/methodology.md).
+Distances are straight lines, so they understate drive time, most in very large areas such as Alaska. The 400,000 is an estimate: moving the cutoff by 2 miles either way gives about 330,000 to 540,000. ERs that share another hospital's license were fully checked only in North Carolina, so a few may still be missing elsewhere. Hospital closures are not loaded yet. HPSA flags mark a whole county even when a designation covers only part of it. The Access Gap Score is a transparent, equal-weight composite built for this project, not an official federal index. See [docs/methodology.md](docs/methodology.md).
 
 ## Author
 

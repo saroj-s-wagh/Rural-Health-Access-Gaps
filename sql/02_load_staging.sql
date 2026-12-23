@@ -34,6 +34,18 @@ BULK INSERT stg.acs_county FROM '$(DataPath)\acs_county.csv'
 TRUNCATE TABLE stg.closures;
 BULK INSERT stg.closures FROM '$(DataPath)\closures.csv'
     WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+
+TRUNCATE TABLE stg.block_group;
+BULK INSERT stg.block_group FROM '$(DataPath)\block_group.csv'
+    WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+
+TRUNCATE TABLE stg.hospital_locations;
+BULK INSERT stg.hospital_locations FROM '$(DataPath)\hospital_locations.csv'
+    WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
+
+TRUNCATE TABLE stg.er_corrections;
+BULK INSERT stg.er_corrections FROM '$(DataPath)\er_corrections.csv'
+    WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', ROWTERMINATOR = '0x0a', TABLOCK);
 GO
 
 SELECT 'county_gazetteer' AS stg_table, COUNT(*) AS row_count FROM stg.county_gazetteer
@@ -42,5 +54,8 @@ UNION ALL SELECT 'rucc',             COUNT(*) FROM stg.rucc
 UNION ALL SELECT 'hospital_general', COUNT(*) FROM stg.hospital_general
 UNION ALL SELECT 'hpsa',             COUNT(*) FROM stg.hpsa
 UNION ALL SELECT 'acs_county',       COUNT(*) FROM stg.acs_county
-UNION ALL SELECT 'closures',         COUNT(*) FROM stg.closures;
+UNION ALL SELECT 'closures',         COUNT(*) FROM stg.closures
+UNION ALL SELECT 'block_group',        COUNT(*) FROM stg.block_group
+UNION ALL SELECT 'hospital_locations', COUNT(*) FROM stg.hospital_locations
+UNION ALL SELECT 'er_corrections',     COUNT(*) FROM stg.er_corrections;
 GO

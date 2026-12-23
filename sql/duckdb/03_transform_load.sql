@@ -92,12 +92,15 @@ GROUP BY state_abbr, county_match_name
 HAVING COUNT(*) = 1;
 
 -- @step load_dim_hospital
-/* Dedupe, geocode by ZIP centroid, match county by name, and fall back to the
+/* Dedupe, correct the ER list, locate, match county by name, and fall back to the
    nearest county centroid in the same state when the name does not match
-   (e.g. Connecticut planning regions). */
+   (e.g. Connecticut planning regions).
+   er_corrections: 'mark_er' = the CMS list says "no emergency services" but there is
+   an ER; 'add_er' = an open ER that is not in the CMS list at all.
+   Location: hospital_locations (mostly street address), else the ZIP centroid. */
 INSERT INTO dw.dim_hospital (ccn, hospital_name, city, state_abbr, zip5, county_fips, county_match_method,
                              hospital_type, ownership, has_emergency, is_critical_access, counts_for_access,
-                             overall_rating, lat, lon)
+                             overall_rating, er_correction, location_source, lat, lon)
 WITH h AS (
     SELECT trim(ccn)                                   AS ccn,
            left(trim(hospital_name), 200)              AS hospital_name,
@@ -112,14 +115,35 @@ WITH h AS (
            ROW_NUMBER() OVER (PARTITION BY trim(ccn) ORDER BY hospital_name) AS rn
     FROM stg.hospital_general
     WHERE NULLIF(trim(ccn), '') IS NOT NULL
+    UNION ALL
+    SELECT trim(ccn), left(trim(hospital_name), 200), left(trim(city), 100), upper(trim(state)),
+           etl.zpad(left(trim(zip), 5), 5), etl.county_match_name(county_name),
+           'Added ER (not in CMS list)', NULL, true, NULL, 1
+    FROM stg.er_corrections
+    WHERE action = 'add_er'
+), fix AS (
+    SELECT trim(ccn) AS ccn, action,
+           TRY_CAST(lat AS DECIMAL(9,6)) AS lat, TRY_CAST(lon AS DECIMAL(9,6)) AS lon
+    FROM stg.er_corrections
+), loc AS (
+    SELECT trim(ccn) AS ccn, location_source,
+           TRY_CAST(lat AS DECIMAL(9,6)) AS lat, TRY_CAST(lon AS DECIMAL(9,6)) AS lon
+    FROM stg.hospital_locations
 ), z AS (
     SELECT trim(geoid) AS zip5,
            TRY_CAST(trim(intptlat)  AS DECIMAL(9,6)) AS lat,
            TRY_CAST(trim(intptlong) AS DECIMAL(9,6)) AS lon
     FROM stg.zcta_gazetteer
 ), base AS (
-    SELECT h.*, z.lat, z.lon, m.county_fips AS name_fips
+    SELECT h.*, fix.action AS er_correction,
+           COALESCE(fix.lat, loc.lat, z.lat) AS lat, COALESCE(fix.lon, loc.lon, z.lon) AS lon,
+           CASE WHEN fix.lat IS NOT NULL THEN 'address'
+                WHEN loc.lat IS NOT NULL THEN loc.location_source
+                WHEN z.lat IS NOT NULL   THEN 'zip' END AS location_source,
+           m.county_fips AS name_fips
     FROM h
+    LEFT JOIN fix ON fix.ccn = h.ccn
+    LEFT JOIN loc ON loc.ccn = h.ccn
     LEFT JOIN z ON z.zip5 = h.zip5
     LEFT JOIN etl.vw_county_name_lookup m
            ON m.state_abbr = h.state_abbr AND m.county_match_name = h.county_match_name
@@ -136,12 +160,13 @@ SELECT b.ccn, b.hospital_name, b.city, b.state_abbr, b.zip5,
        COALESCE(b.name_fips, n.near_fips),
        CASE WHEN b.name_fips IS NOT NULL THEN 'NAME'
             WHEN n.near_fips IS NOT NULL THEN 'NEAREST_CENTROID' END,
-       b.hospital_type, b.ownership, b.has_emergency,
+       b.hospital_type, b.ownership, b.has_emergency OR b.er_correction IS NOT NULL,
        b.hospital_type LIKE '%Critical Access%',
        b.hospital_type LIKE 'Acute Care Hospitals%'
            OR b.hospital_type LIKE '%Critical Access%'
-           OR b.hospital_type LIKE '%Rural Emergency%',
-       b.overall_rating, b.lat, b.lon
+           OR b.hospital_type LIKE '%Rural Emergency%'
+           OR COALESCE(b.er_correction = 'add_er', false),
+       b.overall_rating, b.er_correction, b.location_source, b.lat, b.lon
 FROM base b
 LEFT JOIN nearest n ON n.ccn = b.ccn;
 
@@ -264,3 +289,51 @@ FROM dw.dim_county c
 LEFT JOIN cnt     ON cnt.county_fips = c.county_fips
 LEFT JOIN nearest n ON n.county_fips = c.county_fips
 WHERE c.centroid_lat IS NOT NULL;
+
+-- @step build_block_group_access
+/* Straight-line distance from every block group's center of population to its nearest ED.
+   Points become unit vectors, so the nearest one is the largest dot product: about a
+   billion pairs in seconds. 1.0 - dot loses precision at short range, so the distance
+   to the winner is then recomputed with etl.miles_between.
+   Connecticut block groups use the old counties, so they go to the nearest planning region.
+   2020 populations are scaled so each county adds up to its ACS total. */
+INSERT INTO dw.fact_block_group_access (bg_id, county_fips, population_2020, est_population,
+                                        nearest_ed_ccn, nearest_ed_miles)
+WITH b AS (
+    SELECT etl.zpad(statefp, 2) || etl.zpad(countyfp, 3) || etl.zpad(tractce, 6) || trim(blkgrpce) AS bg_id,
+           etl.zpad(statefp, 2)                                  AS state_fips,
+           etl.zpad(statefp, 2) || etl.zpad(countyfp, 3)         AS raw_fips,
+           CAST(population AS INTEGER)                           AS pop,
+           CAST(latitude AS DOUBLE)                              AS lat,
+           CAST(longitude AS DOUBLE)                             AS lon
+    FROM stg.block_group
+), unmatched AS (
+    SELECT b.bg_id, arg_min(c.county_fips, etl.miles_between(b.lat, b.lon, c.centroid_lat, c.centroid_lon)) AS county_fips
+    FROM b JOIN dw.dim_county c ON c.state_fips = b.state_fips
+    WHERE NOT EXISTS (SELECT 1 FROM dw.dim_county x WHERE x.county_fips = b.raw_fips)
+    GROUP BY b.bg_id
+), bg AS (
+    SELECT b.bg_id, COALESCE(u.county_fips, b.raw_fips) AS county_fips, b.pop, b.lat, b.lon,
+           cos(radians(b.lat)) * cos(radians(b.lon)) AS x, cos(radians(b.lat)) * sin(radians(b.lon)) AS y, sin(radians(b.lat)) AS z
+    FROM b LEFT JOIN unmatched u ON u.bg_id = b.bg_id
+), ed AS (
+    SELECT ccn, lat, lon,
+           cos(radians(lat)) * cos(radians(lon)) AS x, cos(radians(lat)) * sin(radians(lon)) AS y, sin(radians(lat)) AS z
+    FROM dw.dim_hospital
+    WHERE counts_for_access AND has_emergency AND lat IS NOT NULL
+), nearest AS (
+    SELECT bg.bg_id, arg_max(ed.ccn, bg.x * ed.x + bg.y * ed.y + bg.z * ed.z) AS ccn
+    FROM bg CROSS JOIN ed
+    GROUP BY bg.bg_id
+), acs AS (
+    SELECT county_fips, arg_max(total_population, acs_year) AS total_population
+    FROM dw.fact_county_demographics
+    GROUP BY county_fips
+)
+SELECT bg.bg_id, bg.county_fips, bg.pop,
+       CAST(bg.pop AS DOUBLE) * acs.total_population / NULLIF(SUM(bg.pop) OVER (PARTITION BY bg.county_fips), 0),
+       n.ccn, etl.miles_between(bg.lat, bg.lon, ed.lat, ed.lon)
+FROM bg
+JOIN nearest n ON n.bg_id = bg.bg_id
+JOIN ed        ON ed.ccn = n.ccn
+LEFT JOIN acs  ON acs.county_fips = bg.county_fips;

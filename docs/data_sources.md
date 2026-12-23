@@ -9,7 +9,21 @@ All sources are free, public and national. Links were checked in Dec 2026; agenc
 | Rural Hospital Closures, 2005 to present | UNC Sheps Center, Cecil G. Sheps Center for Health Services Research | Hospital, city, state, year, complete vs converted | Closure event | https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/ |
 | Rural-Urban Continuum Codes 2023 | USDA Economic Research Service | RUCC 1 to 9 | County | https://www.ers.usda.gov/data-products/rural-urban-continuum-codes |
 | American Community Survey 5-year (2019-2023) | U.S. Census Bureau: Data API (needs a free key since 2026) or the table-based Summary File (no key; used by default) | Population, income, poverty, uninsured, 65+, households without a vehicle | County | https://www.census.gov/data/developers/data-sets/acs-5year.html |
+| Centers of population by block group, 2020 | U.S. Census Bureau | 2020 population and its center point | Block group | https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html |
+| Hospital coordinates | Census Geocoder, with town and ZIP code centers as fallback; saved in `data/reference/hospital_locations.csv` | Latitude and longitude | Hospital | https://geocoding.geo.census.gov/ |
+| ER list corrections | This project, saved in `data/reference/er_corrections.csv` with the evidence for each | ERs the CMS list marks wrongly or leaves out | Hospital | CMS measure OP_22: https://data.cms.gov/provider-data/dataset/yv7e-xc69 |
 | Gazetteer files (counties, ZCTAs) | U.S. Census Bureau | Land area and centroid lat/long | County, ZIP code area | https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html |
+
+## Year of each source
+
+| Data | Year |
+|---|---|
+| ER list (CMS) | October 2026 release, downloaded December 2026 |
+| Shortage areas (HRSA) | Downloaded December 2026 |
+| Population, uninsured, poverty, age 65+ (ACS) | 2019-2023 combined |
+| Where people live (block groups) | 2020 Census |
+| Rural or metro (USDA) | 2023 |
+| County and ZIP code points (Gazetteer) | 2024 |
 
 ## ACS variables
 

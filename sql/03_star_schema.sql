@@ -10,7 +10,7 @@
                    └── dim_hospital (point locations, used for distance)
    ===================================================================== */
 -- Run while connected to the RuralHealthAccess database (SQL Server or Azure SQL).
-DROP TABLE IF EXISTS dw.fact_county_access, dw.fact_hospital_closure, dw.fact_hpsa_designation,
+DROP TABLE IF EXISTS dw.fact_block_group_access, dw.fact_county_access, dw.fact_hospital_closure, dw.fact_hpsa_designation,
     dw.fact_county_demographics, dw.dim_hospital, dw.dim_county, dw.dim_state, dw.dim_year;
 GO
 
@@ -58,9 +58,11 @@ CREATE TABLE dw.dim_hospital (
     is_critical_access BIT         NOT NULL DEFAULT 0,
     counts_for_access  BIT         NOT NULL DEFAULT 0,     -- general acute, CAH or Rural Emergency Hospital
     overall_rating   TINYINT       NULL,
+    er_correction    VARCHAR(10)   NULL,                   -- 'mark_er' / 'add_er' when the CMS list was corrected
+    location_source  VARCHAR(10)   NULL,                   -- 'address' / 'town' / 'zip'
     lat              DECIMAL(9,6)  NULL,
     lon              DECIMAL(9,6)  NULL,
-    location         GEOGRAPHY     NULL                    -- ZIP (ZCTA) centroid
+    location         GEOGRAPHY     NULL
 );
 CREATE SPATIAL INDEX six_dim_hospital_location ON dw.dim_hospital (location);
 
@@ -112,5 +114,16 @@ CREATE TABLE dw.fact_county_access (
     nearest_ed_ccn         VARCHAR(10)   NULL,
     nearest_ed_miles       DECIMAL(7,1)  NULL,
     ed_hospitals_within_30mi SMALLINT    NOT NULL
+);
+
+/* One row per Census block group: "people more than 30 miles from an ED" is counted from this. */
+CREATE TABLE dw.fact_block_group_access (
+    bg_id            CHAR(12)      NOT NULL PRIMARY KEY,
+    county_fips      CHAR(5)       NOT NULL REFERENCES dw.dim_county(county_fips),
+    population_2020  INT           NOT NULL,
+    est_population   FLOAT         NULL,        -- 2020 population scaled to the county's ACS total
+    location         GEOGRAPHY     NOT NULL,    -- center of population
+    nearest_ed_ccn   VARCHAR(10)   NULL,
+    nearest_ed_miles FLOAT         NULL
 );
 GO

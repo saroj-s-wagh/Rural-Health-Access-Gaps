@@ -18,8 +18,17 @@ WITH checks AS (
     SELECT 'Counties without ACS demographics', COUNT(*), 5
     FROM dw.dim_county c WHERE NOT EXISTS (SELECT 1 FROM dw.fact_county_demographics d WHERE d.county_fips = c.county_fips)
     UNION ALL
-    SELECT 'Hospitals without ZIP coordinates', COUNT(*), 50
+    SELECT 'Hospitals without coordinates', COUNT(*), 50
     FROM dw.dim_hospital WHERE lat IS NULL
+    UNION ALL
+    SELECT 'ERs without coordinates', COUNT(*), 5
+    FROM dw.dim_hospital WHERE has_emergency AND counts_for_access AND lat IS NULL
+    UNION ALL
+    SELECT 'ER corrections not applied', COUNT(*), 0
+    FROM stg.er_corrections e WHERE NOT EXISTS (SELECT 1 FROM dw.dim_hospital h WHERE h.ccn = e.ccn AND h.has_emergency)
+    UNION ALL
+    SELECT 'Rural counties without block groups', COUNT(*), 0
+    FROM dw.dim_county c WHERE c.is_rural AND NOT EXISTS (SELECT 1 FROM dw.fact_block_group_access b WHERE b.county_fips = c.county_fips)
     UNION ALL
     SELECT 'Hospitals without county', COUNT(*), 10
     FROM dw.dim_hospital WHERE county_fips IS NULL

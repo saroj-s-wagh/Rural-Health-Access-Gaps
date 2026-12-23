@@ -6,7 +6,8 @@
    ===================================================================== */
 -- Run while connected to the RuralHealthAccess database (SQL Server or Azure SQL).
 DROP TABLE IF EXISTS stg.county_gazetteer, stg.zcta_gazetteer, stg.rucc,
-    stg.hospital_general, stg.hpsa, stg.acs_county, stg.closures;
+    stg.hospital_general, stg.hpsa, stg.acs_county, stg.closures,
+    stg.block_group, stg.hospital_locations, stg.er_corrections;
 GO
 CREATE TABLE stg.county_gazetteer (
     usps NVARCHAR(10), geoid NVARCHAR(10), name NVARCHAR(200),
@@ -44,4 +45,17 @@ CREATE TABLE stg.acs_county (
 CREATE TABLE stg.closures (
     hospital_name NVARCHAR(300), city NVARCHAR(100), state NVARCHAR(10),
     county_name NVARCHAR(200), closure_year NVARCHAR(10), closure_type NVARCHAR(100));
+
+CREATE TABLE stg.block_group (
+    statefp NVARCHAR(10), countyfp NVARCHAR(10), tractce NVARCHAR(10), blkgrpce NVARCHAR(10),
+    population NVARCHAR(20), latitude NVARCHAR(30), longitude NVARCHAR(30));
+
+CREATE TABLE stg.hospital_locations (
+    ccn NVARCHAR(20), hospital_name NVARCHAR(300), state NVARCHAR(10),
+    lat NVARCHAR(30), lon NVARCHAR(30), location_source NVARCHAR(20));
+
+CREATE TABLE stg.er_corrections (
+    action NVARCHAR(20), ccn NVARCHAR(20), hospital_name NVARCHAR(300), city NVARCHAR(100),
+    state NVARCHAR(10), zip NVARCHAR(20), county_name NVARCHAR(200),
+    lat NVARCHAR(30), lon NVARCHAR(30), reason NVARCHAR(400), evidence NVARCHAR(1000));
 GO

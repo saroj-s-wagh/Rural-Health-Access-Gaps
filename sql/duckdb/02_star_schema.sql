@@ -6,13 +6,15 @@
                    ├── dim_county ──┬── fact_county_demographics (county x ACS year)
         dim_year ──┤                ├── fact_hpsa_designation    (HPSA x county)
                    │                ├── fact_hospital_closure    (closure event)
-                   │                └── fact_county_access       (distance snapshot)
+                   │                ├── fact_county_access       (distance from the county center)
+                   │                └── fact_block_group_access  (distance from each neighborhood)
                    └── dim_hospital (point locations, used for distance)
 
    DuckDB has no GEOGRAPHY type, so points are kept as lat/lon and distance is
    computed with the haversine formula (etl.miles_between in 03).
    Tables are dropped and rebuilt on every run, children first.
    ===================================================================== */
+DROP TABLE IF EXISTS dw.fact_block_group_access;
 DROP TABLE IF EXISTS dw.fact_county_access;
 DROP TABLE IF EXISTS dw.fact_hospital_closure;
 DROP TABLE IF EXISTS dw.fact_hpsa_designation;
@@ -52,7 +54,7 @@ CREATE TABLE dw.dim_county (
 );
 
 CREATE TABLE dw.dim_hospital (
-    ccn                 VARCHAR(10)   NOT NULL PRIMARY KEY,   -- CMS Certification Number
+    ccn                 VARCHAR(10)   NOT NULL PRIMARY KEY,   -- CMS Certification Number ('ADD...' = added by er_corrections)
     hospital_name       VARCHAR(200)  NOT NULL,
     city                VARCHAR(100),
     state_abbr          VARCHAR(2)    NOT NULL,
@@ -65,7 +67,9 @@ CREATE TABLE dw.dim_hospital (
     is_critical_access  BOOLEAN       NOT NULL DEFAULT false,
     counts_for_access   BOOLEAN       NOT NULL DEFAULT false, -- general acute, CAH or Rural Emergency Hospital
     overall_rating      TINYINT,
-    lat                 DECIMAL(9,6),                         -- ZIP (ZCTA) centroid
+    er_correction       VARCHAR(10),                          -- 'mark_er' / 'add_er' when the CMS list was corrected
+    location_source     VARCHAR(10),                          -- 'address' / 'town' / 'zip'
+    lat                 DECIMAL(9,6),
     lon                 DECIMAL(9,6)
 );
 
@@ -118,4 +122,15 @@ CREATE TABLE dw.fact_county_access (
     nearest_ed_ccn           VARCHAR(10),
     nearest_ed_miles         DECIMAL(7,1),
     ed_hospitals_within_30mi SMALLINT     NOT NULL
+);
+
+/* One row per Census block group (a neighborhood of roughly 1,400 people). This is
+   what "people more than 30 miles from an ED" is counted from. */
+CREATE TABLE dw.fact_block_group_access (
+    bg_id            VARCHAR(12)   NOT NULL PRIMARY KEY,
+    county_fips      VARCHAR(5)    NOT NULL REFERENCES dw.dim_county(county_fips),
+    population_2020  INTEGER       NOT NULL,
+    est_population   DOUBLE,                   -- 2020 population scaled to the county's ACS total
+    nearest_ed_ccn   VARCHAR(10),
+    nearest_ed_miles DOUBLE
 );

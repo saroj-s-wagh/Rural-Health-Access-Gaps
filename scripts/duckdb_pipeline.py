@@ -3,7 +3,7 @@ Run the DuckDB version of the warehouse: staging -> star schema -> rpt views ->
 data quality checks -> findings -> CSV export for Power BI.
 
 Used two ways:
-  * Colab: notebooks/colab_duckdb_pipeline_v9.ipynb embeds this file and calls run_all().
+  * Colab: notebooks/colab_duckdb_pipeline_v10.ipynb embeds this file and calls run_all().
   * Any computer:  pip install duckdb pandas
                    python scripts/duckdb_pipeline.py --staging data/staging --out output
 """
@@ -153,7 +153,8 @@ def run_all(staging: Path, sql_dir: Path, out_dir: Path, db_path: Path | str = "
             deep_dive_state: str = "TX") -> duckdb.DuckDBPyConnection:
     staging, sql_dir, out_dir = Path(staging), Path(sql_dir), Path(out_dir)
     missing = [f for f in ["county_gazetteer", "zcta_gazetteer", "rucc", "hospital_general",
-                           "hpsa", "acs_county", "closures"] if not (staging / f"{f}.csv").exists()]
+                           "hpsa", "acs_county", "closures", "block_group",
+                           "hospital_locations", "er_corrections"] if not (staging / f"{f}.csv").exists()]
     if missing:
         raise FileNotFoundError(f"Missing in {staging}: {', '.join(m + '.csv' for m in missing)}")
     con = duckdb.connect(str(db_path))

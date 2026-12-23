@@ -46,10 +46,24 @@ SELECT * FROM read_csv('{STAGING}/closures.csv', header = true, auto_detect = fa
     columns = {'hospital_name': 'VARCHAR', 'city': 'VARCHAR', 'state': 'VARCHAR',
                'county_name': 'VARCHAR', 'closure_year': 'VARCHAR', 'closure_type': 'VARCHAR'});
 
+-- Census 2020 block groups: population and center of population
+CREATE OR REPLACE TABLE stg.block_group AS
+SELECT * FROM read_csv('{STAGING}/block_group.csv', header = true, all_varchar = true);
+
+-- Reference files kept in the repo: hospital coordinates, and corrections to the CMS emergency room list
+CREATE OR REPLACE TABLE stg.hospital_locations AS
+SELECT * FROM read_csv('{STAGING}/hospital_locations.csv', header = true, all_varchar = true);
+
+CREATE OR REPLACE TABLE stg.er_corrections AS
+SELECT * FROM read_csv('{STAGING}/er_corrections.csv', header = true, all_varchar = true);
+
 SELECT 'county_gazetteer' AS stg_table, COUNT(*) AS row_count FROM stg.county_gazetteer
 UNION ALL SELECT 'zcta_gazetteer',   COUNT(*) FROM stg.zcta_gazetteer
 UNION ALL SELECT 'rucc',             COUNT(*) FROM stg.rucc
 UNION ALL SELECT 'hospital_general', COUNT(*) FROM stg.hospital_general
 UNION ALL SELECT 'hpsa',             COUNT(*) FROM stg.hpsa
 UNION ALL SELECT 'acs_county',       COUNT(*) FROM stg.acs_county
-UNION ALL SELECT 'closures',         COUNT(*) FROM stg.closures;
+UNION ALL SELECT 'closures',         COUNT(*) FROM stg.closures
+UNION ALL SELECT 'block_group',        COUNT(*) FROM stg.block_group
+UNION ALL SELECT 'hospital_locations', COUNT(*) FROM stg.hospital_locations
+UNION ALL SELECT 'er_corrections',     COUNT(*) FROM stg.er_corrections;

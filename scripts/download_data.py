@@ -35,6 +35,7 @@ RAW = ROOT / "data" / "raw"
 STAGING = ROOT / "data" / "staging"
 REFERENCE = ROOT / "data" / "reference"
 
+BLOCK_GROUP_YEAR = 2020  # decennial census centers of population
 ACS_YEAR = 2023  # ACS 5-year 2019-2023
 GAZ_YEAR = 2024
 
@@ -46,6 +47,10 @@ SOURCES = {
     "zcta_gazetteer": {
         "url": f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{GAZ_YEAR}_Gazetteer/{GAZ_YEAR}_Gaz_zcta_national.zip",
         "raw_file": f"{GAZ_YEAR}_Gaz_zcta_national.zip",
+    },
+    "block_group": {
+        "url": f"https://www2.census.gov/geo/docs/reference/cenpop{BLOCK_GROUP_YEAR}/blkgrp/CenPop{BLOCK_GROUP_YEAR}_Mean_BG.txt",
+        "raw_file": f"CenPop{BLOCK_GROUP_YEAR}_Mean_BG.txt",
     },
     "rucc": {
         # Checked Dec 2026 on https://www.ers.usda.gov/data-products/rural-urban-continuum-codes
@@ -147,6 +152,11 @@ def county_gazetteer() -> None:
 def zcta_gazetteer() -> None:
     df = read_zipped_tsv(fetch("zcta_gazetteer"))
     write_staging(df[["GEOID", "INTPTLAT", "INTPTLONG"]], "zcta_gazetteer")
+
+
+def block_group() -> None:
+    df = pd.read_csv(fetch("block_group"), dtype=str, encoding="utf-8-sig")
+    write_staging(df[["STATEFP", "COUNTYFP", "TRACTCE", "BLKGRPCE", "POPULATION", "LATITUDE", "LONGITUDE"]], "block_group")
 
 
 def rucc() -> None:
@@ -314,9 +324,16 @@ def closures() -> None:
     write_staging(df, "closures")
 
 
+def reference() -> None:
+    """Hospital coordinates and ER list corrections are kept in the repo (data/reference)."""
+    for name in ("hospital_locations", "er_corrections"):
+        write_staging(pd.read_csv(REFERENCE / f"{name}.csv", dtype=str), name)
+
+
 STEPS = {
     "county": county_gazetteer, "zcta": zcta_gazetteer, "rucc": rucc,
     "hospitals": hospital_general, "hpsa": hpsa, "acs": acs, "closures": closures,
+    "blockgroups": block_group, "reference": reference,
 }
 
 if __name__ == "__main__":

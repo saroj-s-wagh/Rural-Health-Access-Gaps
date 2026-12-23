@@ -24,6 +24,12 @@ WITH latest_acs AS (
     FROM dw.fact_hospital_closure
     WHERE county_fips IS NOT NULL
     GROUP BY county_fips
+), bg AS (
+    SELECT county_fips,
+           CAST(ROUND(COALESCE(SUM(est_population) FILTER (WHERE nearest_ed_miles > 30), 0)) AS INTEGER) AS pop_ed_over_30mi,
+           CAST(SUM(est_population * nearest_ed_miles) / NULLIF(SUM(est_population), 0) AS DECIMAL(7,1)) AS avg_resident_ed_miles
+    FROM dw.fact_block_group_access
+    GROUP BY county_fips
 )
 SELECT c.county_fips, c.state_abbr, s.state_name, c.county_name,
        c.rucc_2023, c.rurality_group, c.is_rural, c.land_area_sqmi,
@@ -32,7 +38,11 @@ SELECT c.county_fips, c.state_abbr, s.state_name, c.county_name,
        CAST(d.total_population / NULLIF(c.land_area_sqmi, 0) AS DECIMAL(10,1)) AS pop_per_sqmi,
        d.median_hh_income, d.pct_poverty, d.pct_uninsured, d.pct_age_65_plus, d.pct_hh_no_vehicle,
        a.hospitals_in_county, a.ed_hospitals_in_county,
-       a.nearest_hospital_miles, a.nearest_ed_miles, a.ed_hospitals_within_30mi,
+       a.nearest_hospital_miles,
+       a.nearest_ed_miles,            -- from the county center
+       a.ed_hospitals_within_30mi,
+       bg.pop_ed_over_30mi,           -- residents, counted by block group
+       bg.avg_resident_ed_miles,      -- average over residents, by block group
        h.pc_hpsa_max_score IS NOT NULL         AS is_pc_hpsa,
        h.mh_hpsa_max_score IS NOT NULL         AS is_mh_hpsa,
        COALESCE(h.pc_hpsa_max_score, 0)        AS pc_hpsa_score,
@@ -40,14 +50,16 @@ SELECT c.county_fips, c.state_abbr, s.state_name, c.county_name,
        h.pc_fte_short, h.mh_fte_short,
        COALESCE(cl.closures_since_2005, 0)     AS closures_since_2005,
        COALESCE(cl.closures_since_2015, 0)     AS closures_since_2015,
-       /* "Care desert" = rural + no ED within 30 miles + primary care HPSA. Definition is a project choice. */
+       /* "Care desert" = rural + no ED within 30 miles of the county center + primary care HPSA.
+          Definition is a project choice. Not every resident of such a county is 30 miles away: use pop_ed_over_30mi for people. */
        COALESCE(c.is_rural AND a.nearest_ed_miles > 30 AND h.pc_hpsa_max_score IS NOT NULL, false) AS is_care_desert
 FROM dw.dim_county c
 JOIN dw.dim_state s               ON s.state_fips = c.state_fips
 LEFT JOIN latest_acs d            ON d.county_fips = c.county_fips AND d.rn = 1
 LEFT JOIN dw.fact_county_access a ON a.county_fips = c.county_fips
 LEFT JOIN hpsa h                  ON h.county_fips = c.county_fips
-LEFT JOIN closures cl             ON cl.county_fips = c.county_fips;
+LEFT JOIN closures cl             ON cl.county_fips = c.county_fips
+LEFT JOIN bg                    ON bg.county_fips = c.county_fips;
 
 /* ---------- Access Gap Score (0-100, higher = worse access) ----------
    Average of national percentile ranks across 8 indicators, equal weight.
@@ -96,10 +108,10 @@ SELECT p.state_abbr, p.state_name,
        COUNT(*) FILTER (WHERE p.is_rural)                         AS rural_counties,
        SUM(p.total_population)                                    AS population,
        SUM(p.total_population) FILTER (WHERE p.is_rural)          AS rural_population,
-       SUM(p.total_population) FILTER (WHERE p.is_rural AND p.nearest_ed_miles > 30) AS rural_pop_ed_over_30mi,
-       CAST(100.0 * SUM(p.total_population) FILTER (WHERE p.is_rural AND p.nearest_ed_miles > 30)
+       SUM(p.pop_ed_over_30mi) FILTER (WHERE p.is_rural)          AS rural_pop_ed_over_30mi,
+       CAST(100.0 * SUM(p.pop_ed_over_30mi) FILTER (WHERE p.is_rural)
             / NULLIF(SUM(p.total_population) FILTER (WHERE p.is_rural), 0) AS DECIMAL(5,1)) AS pct_rural_pop_ed_over_30mi,
-       CAST(SUM(p.total_population * p.nearest_ed_miles) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(6,1)) AS pop_weighted_ed_miles,
+       CAST(SUM(p.total_population * p.avg_resident_ed_miles) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(6,1)) AS pop_weighted_ed_miles,
        COUNT(*) FILTER (WHERE p.is_pc_hpsa)                       AS pc_hpsa_counties,
        COUNT(*) FILTER (WHERE p.is_mh_hpsa)                       AS mh_hpsa_counties,
        SUM(p.closures_since_2005)                                 AS closures_since_2005,
@@ -128,7 +140,7 @@ CREATE OR REPLACE VIEW rpt.vw_rural_urban_comparison AS
 SELECT p.rurality_group,
        COUNT(*)                         AS counties,
        SUM(p.total_population)          AS population,
-       CAST(SUM(p.total_population * p.nearest_ed_miles) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(6,1)) AS pop_weighted_ed_miles,
+       CAST(SUM(p.total_population * p.avg_resident_ed_miles) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(6,1)) AS pop_weighted_ed_miles,
        CAST(100.0 * SUM(p.total_population) FILTER (WHERE p.is_pc_hpsa) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(5,1)) AS pct_pop_in_pc_hpsa,
        CAST(100.0 * SUM(p.total_population) FILTER (WHERE p.is_mh_hpsa) / NULLIF(SUM(p.total_population), 0) AS DECIMAL(5,1)) AS pct_pop_in_mh_hpsa,
        CAST(SUM(p.total_population * p.pct_uninsured)   / NULLIF(SUM(p.total_population), 0) AS DECIMAL(5,1)) AS pct_uninsured,
@@ -141,7 +153,7 @@ GROUP BY p.rurality_group;
 CREATE OR REPLACE VIEW rpt.vw_hospitals AS
 SELECT h.ccn, h.hospital_name, h.city, h.state_abbr, h.county_fips, c.county_name, c.rurality_group,
        h.hospital_type, h.ownership, h.has_emergency, h.is_critical_access, h.overall_rating,
-       h.lat, h.lon
+       h.er_correction, h.location_source, h.lat, h.lon
 FROM dw.dim_hospital h
 LEFT JOIN dw.dim_county c ON c.county_fips = h.county_fips
 WHERE h.counts_for_access;

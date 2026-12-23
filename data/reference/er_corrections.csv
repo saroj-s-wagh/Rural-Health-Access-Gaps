@@ -1,0 +1,216 @@
+action,ccn,hospital_name,city,state,zip,county_name,lat,lon,reason,evidence
+add_er,ADD001,MUSC Health Orangeburg,Orangeburg,SC,29118,Orangeburg County,33.5506,-80.821,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.getcare.muschealth.org/locations/sc/orangeburg/musc-health-emergency-room-orangeburgdep-fac858
+add_er,ADD002,"McLaren Northern Michigan, Cheboygan Campus",Cheboygan,MI,49721,Cheboygan County,45.632831,-84.482462,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://mclaren.org/main/news/mclaren-northern-michigan-announces-17m-renovation-5932
+add_er,ADD003,Telluride Regional Medical Center,Telluride,CO,81435,San Miguel County,37.937548,-107.816061,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://thdco.specialdistrict.org/emergency-care
+add_er,ADD004,ECU Health Beaufort Hospital,Washington,NC,27889,Beaufort County,35.549017,-77.039515,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.ecuhealth.org/services/emergency-trauma/
+add_er,ADD005,Duke Raleigh Hospital,Raleigh,NC,27609,Wake County,35.828868,-78.619519,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.dukehealth.org/locations/duke-raleigh-emergency-room
+add_er,ADD006,Davie Medical Center,Bermuda Run,NC,27006,Davie County,36.01144,-80.449934,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakehealth.edu/specialty/e/emergency-medicine
+add_er,ADD007,Atrium Health Kings Mountain,Kings Mountain,NC,28086,Cleveland County,35.240935,-81.356015,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://atriumhealth.org/locations/detail/atrium-health-kings-mountain-emergency-department
+add_er,ADD008,Annie Penn Hospital,Reidsville,NC,27320,Rockingham County,36.354456,-79.666303,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.conehealth.com/services/emergency-services/
+add_er,ADD009,Wesley Long Hospital,Greensboro,NC,27403,Guilford County,36.081275,-79.828382,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.conehealth.com/services/emergency-services/
+add_er,ADD010,Cone Health Drawbridge Parkway ER,Greensboro,NC,27410,Guilford County,36.139226,-79.864804,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.conehealth.com/services/emergency-services/
+add_er,ADD011,Cone Health MedCenter High Point ER,High Point,NC,27265,Guilford County,36.047448,-79.9751,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.conehealth.com/services/emergency-services/
+add_er,ADD012,FirstHealth Moore Regional Hospital - Richmond,Rockingham,NC,28379,Richmond County,34.930378,-79.751064,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.firsthealth.org/hospitals-locations/locations-profile/?id=227
+add_er,ADD013,FirstHealth Moore Regional Hospital - Hoke,Raeford,NC,28376,Hoke County,35.021217,-79.151915,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.firsthealth.org/hospitals-locations/locations-profile/?id=226
+add_er,ADD014,Central Harnett Hospital,Lillington,NC,27546,Harnett County,35.423941,-78.809001,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://myharnetthealth.org/?p=48
+add_er,ADD015,Atrium Health Mercy,Charlotte,NC,28207,Mecklenburg County,35.209086,-80.821044,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.carolinashealthcare.org/locations/detail/atrium-health-mercy-emergency-department
+add_er,ADD016,Atrium Health SouthPark ER,Charlotte,NC,28210,Mecklenburg County,35.14643,-80.823396,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD017,Atrium Health Mountain Island ER,Charlotte,NC,28216,Mecklenburg County,35.324043,-80.947115,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD018,Atrium Health Providence ER,Charlotte,NC,28277,Mecklenburg County,35.05262,-80.769656,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD019,Atrium Health Steele Creek ER,Charlotte,NC,28278,Mecklenburg County,35.09992,-80.992229,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD020,Atrium Health Huntersville ER,Huntersville,NC,28078,Mecklenburg County,35.438639,-80.865405,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD021,Atrium Health Ballantyne ER,Charlotte,NC,28277,Mecklenburg County,35.031385,-80.850793,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://atriumhealth.org/locations/detail/atrium-health-ballantyne-emergency-department
+add_er,ADD022,Atrium Health Lake Norman,Cornelius,NC,28031,Mecklenburg County,35.4644,-80.871,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://atriumhealth.org/locations/detail/atrium-health-lake-norman-emergency-department
+add_er,ADD023,Atrium Health Harrisburg ER,Harrisburg,NC,28215,Cabarrus County,35.284189,-80.665341,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD024,Atrium Health Kannapolis ER,Kannapolis,NC,28083,Cabarrus County,35.499766,-80.56795,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD025,Atrium Health Concord ER,Concord,NC,,Cabarrus County,35.3638,-80.6996,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.robinsmorton.com/robins-morton-celebrates-ribbon-cutting-of-atrium-health-concord-freestanding-emergency-department/
+add_er,ADD026,Atrium Health Waxhaw ER,Waxhaw,NC,28173,Union County,34.964805,-80.763671,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://info.ncdhhs.gov/dhsr/coneed/decisions/2026/feb/findings/2025_Lincoln_F-12705-25_Atrium_Health_Denver_Emergency_Department_250955_Findings.pdf
+add_er,ADD027,Atrium Health Union West,Stallings,NC,28104,Union County,35.0977,-80.6754,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://atriumhealth.org/locations/detail/atrium-health-union-west-emergency-department
+add_er,ADD028,Novant Health Clemmons Medical Center,Clemmons,NC,27012,Forsyth County,36.0331,-80.3955,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://git.nemsis.org/projects/NES/repos/north-carolina
+add_er,ADD029,Novant Health Kernersville Medical Center,Kernersville,NC,27284,Forsyth County,36.092711,-80.045664,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://git.nemsis.org/projects/NES/repos/north-carolina
+add_er,ADD030,CaroMont Regional Medical Center - Belmont,Belmont,NC,28012,Gaston County,35.259656,-81.030754,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://caromonthealth.org/locations/caromont-regional-medical-center-belmont-emergency-department
+add_er,ADD031,CaroMont Mount Holly ER,Mount Holly,NC,28120,Gaston County,35.297351,-81.011033,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://caromonthealth.org/locations/caromont-regional-medical-center-mount-holly-emergency-department/
+add_er,ADD032,Mission South Asheville ER,Arden,NC,28704,Buncombe County,35.457429,-82.511101,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.missionhealth.org/locations/south-asheville-emergency
+add_er,ADD033,Maria Parham Franklin ER,Louisburg,NC,27549,Franklin County,36.11239,-78.29487,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.mariaparham.com/maria-parham-franklin/maria-parham-franklin-emergency-department
+add_er,ADD034,Novant Health Scotts Hill Medical Center,Wilmington,NC,28411,New Hanover County,34.315074,-77.769341,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.novanthealth.org/newsroom/novant-health-celebrates-completion-of-scotts-hill-medical-center-expanding-needed-care-for-communities-across-new-hanover-and-pender-counties
+add_er,ADD035,WakeMed North Hospital,Raleigh,NC,27614,Wake County,35.909097,-78.599549,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakemed.org/care-and-services/emergency-care/wait-times
+add_er,ADD036,WakeMed Apex Healthplex ER,Apex,NC,27502,Wake County,35.738977,-78.868928,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakemed.org/care-and-services/emergency-care/wait-times
+add_er,ADD037,WakeMed Brier Creek Healthplex ER,Raleigh,NC,27617,Wake County,35.91894,-78.782957,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakemed.org/care-and-services/emergency-care/wait-times
+add_er,ADD038,WakeMed Garner Healthplex ER,Garner,NC,27529,Wake County,35.699951,-78.596151,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakemed.org/care-and-services/emergency-care/wait-times
+add_er,ADD039,WakeMed Wendell Healthplex ER,Wendell,NC,27591,Wake County,35.7764,-78.4335,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wakemed.org/care-and-services/emergency-care/wait-times
+add_er,ADD040,UNC Health Blue Ridge - Valdese,Valdese,NC,28690,Burke County,35.75091,-81.52523,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.unchealthblueridge.org/medical-services/emergency/
+add_er,ADD041,UNC Hospitals Hillsborough Campus,Hillsborough,NC,27278,Orange County,36.038425,-79.09024,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.rexhealth.com/rh/hospitals-locations/profile/unc-hospitals-hillsborough-campus-emergency-department/
+add_er,ADD042,UNC Health Johnston - Clayton,Clayton,NC,27520,Johnston County,35.628668,-78.503464,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://johnstonhealth.org/locations/profile/?id=35
+add_er,ADD043,UNC Health Rex Holly Springs Hospital,Holly Springs,NC,27540,Wake County,35.641749,-78.832889,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.rexhealth.com/rh/hospitals-locations/profile/unc-health-rex-holly-springs-hospital/
+add_er,ADD044,Sovah Health - Martinsville,Martinsville,VA,24112,Martinsville city,36.699427,-79.866105,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.sovahhealth.com/emergency-room
+add_er,ADD045,Piedmont Medical Center - Fort Mill,Fort Mill,SC,29715,York County,35.0125,-80.9489,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://thelongleafgroup.com/hospitals-near-fort-mill-sc/
+add_er,ADD046,Piedmont Gold Hill ER,Fort Mill,SC,29708,York County,35.061544,-80.967862,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wfae.org/health/2019-02-06/freestanding-emergency-department-to-open-in-fort-mill
+add_er,ADD047,Piedmont Indian Land ER,Indian Land,SC,,Lancaster County,34.9494,-80.8464,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.wsoctv.com/news/local/piedmont-medical-center-opens-indian-lands-first-emergency-department/57YJE7EPRVGXZGY73YPJJGUTH4/
+add_er,ADD048,McLeod Health Seacoast,Little River,SC,29566,Horry County,33.867111,-78.664052,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.mcleodhealth.org/locations/mcleod-seacoast/mcleod-seacoast-emergency-care-er/
+add_er,ADD049,Grand Strand Little River ER,Little River,SC,29566,Horry County,33.876118,-78.614987,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.mygrandstrandhealth.com/locations/little-river-er
+add_er,ADD050,Grand Strand North Strand ER,North Myrtle Beach,SC,29582,Horry County,33.822154,-78.687694,Open ER missing from the CMS list (shares another hospital's license or stands alone),https://www.mygrandstrandhealth.com/locations/north-strand-er
+mark_er,011305,ST VINCENTS BLOUNT,ONEONTA,AL,35121,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,030022,VALLEYWISE HEALTH MEDICAL CENTER,PHOENIX,AZ,85008,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,030073,TUBA CITY REGIONAL HEALTH CARE CORPORATION,TUBA CITY,AZ,86045,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,030089,BANNER THUNDERBIRD MEDICAL CENTER,GLENDALE,AZ,85306,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,030136,DIGNITY HEALTH - ARIZONA GENERAL HOSPITAL,LAVEEN,AZ,85339,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,031309,SAGE MEMORIAL HOSPITAL,GANADO,AZ,86505,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,031318,BANNER PAYSON MEDICAL CENTER,PAYSON,AZ,85541,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050002,ST ROSE HOSPITAL,HAYWARD,CA,94545,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050008,CALIFORNIA PACIFIC MEDICAL CTR-DAVIES CAMPUS HOSP,SAN FRANCISCO,CA,94117,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050042,ST ELIZABETH COMMUNITY HOSPITAL,RED BLUFF,CA,96080,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050078,PROVIDENCE LITTLE CO OF MARY MED CTR SAN PEDRO,SAN PEDRO,CA,90732,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050103,ADVENTIST HEALTH WHITE MEMORIAL,LOS ANGELES,CA,90033,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050104,SAINT FRANCIS MEDICAL CENTER,LYNWOOD,CA,90262,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050136,PETALUMA VALLEY HOSPITAL,PETALUMA,CA,94954,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050158,ENCINO HOSPITAL MEDICAL CENTER,ENCINO,CA,91436,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050192,ADVENTIST HEALTH REEDLEY,REEDLEY,CA,93654,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050281,ALHAMBRA HOSPITAL MEDICAL CENTER,ALHAMBRA,CA,91801,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050335,ADVENTIST HEALTH SONORA,SONORA,CA,95370,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050353,PROVIDENCE LITTLE COMPANY OF MARY MED CTR TORRANCE,TORRANCE,CA,90503,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050417,SUTTER COAST HOSPITAL,CRESCENT CITY,CA,95531,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050471,PIH HEALTH GOOD SAMARITAN HOSPITAL,LOS ANGELES,CA,90017,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050485,MEMORIALCARE LONG BEACH MEDICAL CENTER,LONG BEACH,CA,90806,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050570,UCI HEALTH - FOUNTAIN VALLEY,FOUNTAIN VALLEY,CA,92708,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050580,LA PALMA INTERCOMMUNITY HOSPITAL,LA PALMA,CA,90623,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050597,EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL,GLENDORA,CA,91740,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050624,HENRY MAYO NEWHALL  HOSPITAL,VALENCIA,CA,91355,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050704,MISSION COMMUNITY HOSPITAL,PANORAMA CITY,CA,91402,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050736,MONTEREY PARK HOSPITAL,MONTEREY PARK,CA,91754,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050738,GREATER EL MONTE COMMUNITY HOSPITAL,SOUTH EL MONTE,CA,91733,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050739,CENTINELA HOSPITAL MEDICAL CENTER,INGLEWOOD,CA,90301,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050744,ANAHEIM GLOBAL MEDICAL CENTER,ANAHEIM,CA,92805,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050745,CHAPMAN GLOBAL MEDICAL CENTER,ORANGE,CA,92869,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050778,LOMA LINDA UNIVERSITY CHILDREN'S HOSPITAL,LOMA LINDA,CA,92354,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,050780,FOOTHILL REGIONAL MEDICAL CENTER,TUSTIN,CA,92780,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,051309,JEROLD PHELPS COMMUNITY HOSPITAL,GARBERVILLE,CA,95542,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,051332,MARK TWAIN MEDICAL CENTER,SAN ANDREAS,CA,95249,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,060012,ST MARY-CORWIN HOSPITAL,PUEBLO,CO,81004,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,060103,ADVENTHEALTH AVISTA,LOUISVILLE,CO,80027,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,061308,SAN LUIS VALLEY HEALTH CONEJOS COUNTY HOSPITAL,LA JARA,CO,81140,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,090003,HOWARD UNIVERSITY HOSPITAL CORP,WASHINGTON,DC,20060,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100057,ADVENTHEALTH WATERMAN,TAVARES,FL,32778,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100200,BROWARD HEALTH IMPERIAL POINT,FORT LAUDERDALE,FL,33308,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100211,ADVENTHEALTH DADE CITY,DADE CITY,FL,33525,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100228,WESTSIDE REGIONAL MEDICAL CENTER,PLANTATION,FL,33324,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100249,TAMPA GENERAL HOSPITAL CRYSTAL RIVER,CRYSTAL RIVER,FL,34428,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,100252,HCA FLORIDA RAULERSON HOSPITAL,OKEECHOBEE,FL,34972,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,101307,DOCTORS MEMORIAL HOSPITAL,BONIFAY,FL,32425,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110001,HAMILTON MEDICAL CENTER,DALTON,GA,30720,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110011,TANNER MEDICAL CENTER - CARROLLTON,CARROLLTON,GA,30117,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110023,ADVENTHEALTH GORDON,CALHOUN,GA,30701,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110025,SOUTHEAST GEORGIA HEALTH SYSTEM- BRUNSWICK CAMPUS,BRUNSWICK,GA,31520,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110042,WELLSTAR PAULDING MEDICAL CENTER,HIRAM,GA,30141,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110050,ADVENTHEALTH MURRAY,CHATSWORTH,GA,30705,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110051,UNION GENERAL HOSPITAL,BLAIRSVILLE,GA,30512,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110054,ATRIUM HEALTH FLOYD MEDICAL CENTER,ROME,GA,30162,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110074,PIEDMONT ATHENS REGIONAL MEDICAL CENTER,ATHENS,GA,30606,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110076,EMORY DECATUR HOSPITAL,DECATUR,GA,30033,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110083,"PIEDMONT HOSPITAL, INC",ATLANTA,GA,30309,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110086,WASHINGTON COUNTY REGIONAL MEDICAL CENTER,SANDERSVILLE,GA,31082,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110095,TIFT REGIONAL MEDICAL CENTER,TIFTON,GA,31794,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110105,COLQUITT REGIONAL MEDICAL CENTER,MOULTRIE,GA,31768,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110113,BURKE MEDICAL CENTER,WAYNESBORO,GA,30830,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110121,GRADY GENERAL HOSPITAL,CAIRO,GA,39828,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110129,ST FRANCIS HOSPITAL- EMORY HEALTHCARE,COLUMBUS,GA,31995,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110132,MEMORIAL HOSPITAL AND MANOR,BAINBRIDGE,GA,39819,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110168,ADVENTHEALTH REDMOND,ROME,GA,30165,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110194,DONALSONVILLE HOSPITAL INC,DONALSONVILLE,GA,39845,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110198,WELLSTAR NORTH FULTON MEDICAL CENTER,ROSWELL,GA,30076,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110200,PIEDMONT COLUMBUS REGIONAL NORTHSIDE,COLUMBUS,GA,31909,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,110225,PIEDMONT MOUNTAINSIDE HOSPITAL INC,JASPER,GA,30143,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,111316,WARM SPRINGS MEDICAL CENTER,WARM SPRINGS,GA,31830,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,111320,HIGGINS GENERAL HOSPITAL,BREMEN,GA,30110,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,111327,BACON COUNTY HOSPITAL,ALMA,GA,31510,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,111337,ELBERT MEMORIAL HOSPITAL,ELBERTON,GA,30635,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,120002,MAUI MEMORIAL MEDICAL CENTER,WAILUKU,HI,96793,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,140049,WEST SUBURBAN MEDICAL CENTER,OAK PARK,IL,60302,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,140052,OSF SAINT ANTHONY'S HEALTH CENTER,ALTON,IL,62002,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,140161,SAINT JAMES HOSPITAL,PONTIAC,IL,61764,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,150166,PINNACLE HOSPITAL,CROWN POINT,IN,46307,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,161323,MITCHELL COUNTY REGIONAL HEALTH,OSAGE,IA,50461,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,170185,SAINT LUKE'S SOUTH HOSPITAL,OVERLAND PARK,KS,66213,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,171357,HILLSBORO COMMUNITY HOSPITAL,HILLSBORO,KS,67063,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,171379,MORRIS COUNTY HOSPITAL,COUNCIL GROVE,KS,66846,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,201301,NORTHERN LIGHT C A DEAN HOSPITAL,GREENVILLE,ME,04441,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,210004,HOLY CROSS HOSPITAL,SILVER SPRING,MD,20910,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,210032,UNION HOSPITAL OF CECIL COUNTY,ELKTON,MD,21921,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,210034,MEDSTAR HARBOR HOSPITAL,BALTIMORE,MD,21225,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,230015,THREE RIVERS HEALTH,THREE RIVERS,MI,49093,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,230035,SPECTRUM HEALTH UNITED HOSPITAL,GREENVILLE,MI,48838,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,230133,MUNSON HEALTHCARE OTSEGO MEMORIAL HOSPITAL,GAYLORD,MI,49735,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,230180,MYMICHIGAN MEDICAL CENTER CLARE,CLARE,MI,48617,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,230222,MYMICHIGAN MEDICAL CENTER MIDLAND,MIDLAND,MI,48670,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,240040,RANGE REGIONAL HEALTH SERVICES,HIBBING,MN,55746,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,240076,BUFFALO HOSPITAL,BUFFALO,MN,55313,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,240084,ESSENTIA HEALTH VIRGINIA,VIRGINIA,MN,55792,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,240101,ESSENTIA HEALTH ST MARYS - DETROIT LAKES,DETROIT LAKES,MN,56501,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,240206,RED LAKE HOSPITAL,REDLAKE,MN,56671,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,241330,CENTRACARE - MELROSE HOSPITAL,MELROSE,MN,56352,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,271326,BEARTOOTH BILLINGS CLINIC,RED LODGE,MT,59068,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,281309,SYRACUSE AREA HEALTH,SYRACUSE,NE,68446,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,300001,CONCORD HOSPITAL,CONCORD,NH,03301,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,310005,HUNTERDON MEDICAL CENTER,FLEMINGTON,NJ,08822,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,310016,HEIGHTS UNIVERSITY HOSPITAL,JERSEY CITY,NJ,07306,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,310019,ST JOSEPH'S UNIVERSITY MEDICAL CENTER INC,PATERSON,NJ,07503,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,310025,CAREPOINT HEALTH - BAYONNE MEDICAL CENTER,BAYONNE,NJ,07002,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,310040,CAREPOINT HEALTH-HOBOKEN UNIVERSITY MEDICAL CENTER,HOBOKEN,NJ,07030,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,321300,SIERRA VISTA HOSPITAL,T OR C,NM,87901,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,330205,ST ANTHONY COMMUNITY HOSPITAL,WARWICK,NY,10990,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,331301,"CUBA MEMORIAL HOSPITAL, INC",CUBA,NY,14727,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360002,UNIVERSITY HOSPITALS SAMARITAN MEDICAL CENTER,ASHLAND,OH,44805,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360041,PARMA COMMUNITY GENERAL HOSPITAL,PARMA,OH,44129,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360058,MERCER COUNTY JOINT TOWNSHIP COMMUNITY HOSPITAL,COLDWATER,OH,45828,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360071,VAN WERT COUNTY HOSPITAL,VAN WERT,OH,45891,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360082,EUCLID HOSPITAL,EUCLID,OH,44119,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360095,BLANCHARD VALLEY HOSPITAL,FINDLAY,OH,45840,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360107,BELLEVUE HOSPITAL,BELLEVUE,OH,44811,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360121,COMMUNITY HOSPITALS AND WELLNESS CENTERS,BRYAN,OH,43506,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360133,KETTERING HEALTH DAYTON,DAYTON,OH,45405,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360144,SOUTH POINTE HOSPITAL,WARRENSVILLE HEIGHTS,OH,44122,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360145,UNIVERSITY HOSPITALS - ELYRIA MEDICAL CENTER,ELYRIA,OH,44035,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360156,MEMORIAL HOSPITAL,FREMONT,OH,43420,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360175,TRIHEALTH CLINTON REGIONAL HOSPITAL,WILMINGTON,OH,45177,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,360230,HILLCREST HOSPITAL,MAYFIELD HEIGHTS,OH,44124,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,361318,FOSTORIA COMMUNITY HOSPITAL,FOSTORIA,OH,44830,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,361325,GALION COMMUNITY HOSPITAL,GALION,OH,44833,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,370240,INTEGRIS COMMUNITY HOSPITAL - COUNCIL CROSSING,OKLAHOMA CITY,OK,73162,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,380082,PROVIDENCE MILWAUKIE HOSPITAL,MILWAUKIE,OR,97222,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,390332,GEISINGER ST. LUKE'S  HOSPITAL,ORWIGSBURG,PA,17961,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,420078,PRISMA HEALTH GREENVILLE MEMORIAL HOSPITAL,GREENVILLE,SC,29605,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,420105,MCLEOD LORIS  HOSPITAL,LORIS,SC,29569,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,431330,AVERA ST BENEDICT HEALTH CENTER - CAH,PARKSTON,SD,57366,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,440091,"MEMORIAL HEALTHCARE SYSTEM, INC",CHATTANOOGA,TN,37404,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,440110,FORT LOUDON MEDICAL CENTER,LENOIR CITY,TN,37772,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,441300,SAINT THOMAS HICKMAN HOSPITAL,CENTERVILLE,TN,37033,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,450124,DELL SETON  MED CENTER AT THE UNIVERSITY OF TX,AUSTIN,TX,78701,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,450235,MEMORIAL HOSPITAL,GONZALES,TX,78629,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,450690,UNIVERSITY OF TEXAS HEALTH SCIENCE CENTER AT TYLER,TYLER,TX,75708,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,451331,COON MEMORIAL HOSPITAL,DALHART,TX,79022,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,471300,GRACE COTTAGE HOSPITAL,TOWNSHEND,VT,05353,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,490046,SENTARA LEIGH HOSPITAL,NORFOLK,VA,23502,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,490101,INOVA FAIR OAKS HOSPITAL,FAIRFAX,VA,22033,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,490119,SENTARA PRINCESS ANNE HOSPITAL,VIRGINIA BEACH,VA,23456,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,500008,UNIVERSITY OF WASHINGTON MEDICAL CTR,SEATTLE,WA,98195,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,500030,PEACEHEALTH ST JOSEPH MEDICAL CENTER,BELLINGHAM,WA,98225,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,500036,YAKIMA VALLEY MEMORIAL,YAKIMA,WA,98902,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,500039,ST MICHAEL MEDICAL CENTER,SILVERDALE,WA,98383,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,500050,PEACEHEALTH SOUTHWEST MEDICAL CENTE,VANCOUVER,WA,98664,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,531315,SOUTH LINCOLN MEDICAL CENTER - CAH,KEMMERER,WY,83101,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,670136,BAYLOR SCOTT & WHITE MEDICAL CENTER- AUSTIN,AUSTIN,TX,78735,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,670285,ELITE HOSPITAL KINGWOOD,KINGWOOD,TX,77339,,,,"Reports 1,000 or more ER visits a year","CMS Timely and Effective Care, measure OP_22"
+mark_er,031305,HOPI HEALTH CARE CENTER,POLACCA,AZ,86042,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,051339,PALO VERDE HOSPITAL,BLYTHE,CA,92225,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,131302,NORTH CANYON MEDICAL CENTER,GOODING,ID,83330,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,171317,EDWARDS COUNTY MEDICAL CENTER,KINSLEY,KS,67547,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,171360,LINCOLN COUNTY HOSPITAL,LINCOLN,KS,67455,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,241304,SANFORD WHEATON MEDICAL CENTER,WHEATON,MN,56296,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,271337,NORTHERN ROCKIES MEDICAL CENTER,CUT BANK,MT,59427,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,281343,WEST HOLT MEMORIAL HOSPITAL,ATKINSON,NE,68713,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,451304,SCHLEICHER COUNTY MEDICAL CENTER,ELDORADO,TX,76936,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,451317,REFUGIO COUNTY MEMORIAL HOSPITAL,REFUGIO,TX,78377,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,451349,SWISHER MEMORIAL HOSPITAL,TULIA,TX,79088,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,451350,PLAINS MEMORIAL HOSPITAL,DIMMITT,TX,79027,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,531308,JOHNSON COUNTY HEALTHCARE CENTER,BUFFALO,WY,82834,,,,Critical access hospitals must provide 24-hour emergency care,42 CFR 485.618
+mark_er,030113,WHITERIVER PHS INDIAN HOSPITAL,WHITERIVER,AZ,85941,,,,Indian Health Service hospital with a 24-hour ER,https://www.ihs.gov/phoenix/healthcarefacilities/whiteriver
+mark_er,320060,ZUNI COMPREHENSIVE COMMUNITY HEALTH CENTER,ZUNI,NM,87327,,,,Indian Health Service hospital with a 24-hour ER,https://www.ihs.gov/Albuquerque/healthcarefacilities/zuniramah/

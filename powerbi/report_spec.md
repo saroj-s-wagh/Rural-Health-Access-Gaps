@@ -39,13 +39,13 @@ Rural Counties = CALCULATE ( [Counties], County[is_rural] = TRUE () )
 
 -- Emergency department distance
 Rural Pop ED > 30 mi =
-    CALCULATE ( [Total Population], County[is_rural] = TRUE (), County[nearest_ed_miles] > 30 )
+    CALCULATE ( SUM ( County[pop_ed_over_30mi] ), County[is_rural] = TRUE () )  -- counted by block group, not whole counties
 
 % Rural Pop ED > 30 mi = DIVIDE ( [Rural Pop ED > 30 mi], [Rural Population] )
 
 Pop-Weighted ED Miles =
     DIVIDE (
-        SUMX ( County, County[total_population] * County[nearest_ed_miles] ),
+        SUMX ( County, County[total_population] * County[avg_resident_ed_miles] ),
         [Total Population]
     )
 
@@ -75,7 +75,7 @@ Avg Access Gap Score =
     )  -- population weighted
 
 Care Desert Counties = CALCULATE ( [Counties], County[is_care_desert] = TRUE () )
-People in Care Deserts = CALCULATE ( [Total Population], County[is_care_desert] = TRUE () )
+Population of Care Desert Counties = CALCULATE ( [Total Population], County[is_care_desert] = TRUE () )
 
 State Rank (Gap Score) =
     IF ( HASONEVALUE ( State[state_abbr] ),
@@ -102,7 +102,7 @@ Format percentage measures as `0.0%` and miles as `0.0`.
 | 1 | **National overview** | KPI cards: Rural Population, % Rural Pop ED > 30 mi, Care Desert Counties, Closures Since 2005, Rural vs Metro ED Gap. Filled county map colored by `Map Metric`. Bar chart: `Rural Urban` table, pop-weighted ED miles by rurality group. | Where are the gaps and how big are they? |
 | 2 | **Hospital closures** | Column chart: Closures by year (stacked by closure_type) with Cumulative Closures line. Bar: top 15 states by Closures. Matrix: state x 5-year period. | Is the pace of closures changing, and where? |
 | 3 | **Provider shortages** | Cards: % Pop in PC HPSA, % Pop in MH HPSA. Clustered bar: PC vs MH HPSA share by rurality group. Scatter: county pc_hpsa_score vs nearest_ed_miles, size = population, color = rurality. | Do provider shortages stack on top of distance? |
-| 4 | **Who is affected** | Table: care desert vs other rural (uninsured, poverty, 65+, no vehicle). Decomposition tree on People in Care Deserts by state > rurality > tier. | Which populations carry the burden? |
+| 4 | **Who is affected** | Table: care desert vs other rural (uninsured, poverty, 65+, no vehicle). Decomposition tree on Population of Care Desert Counties by state > rurality > tier. | Which populations carry the burden? |
 | 5 | **State deep dive: Texas** | Page filter `state_abbr = "TX"`. Title uses [Page Title]. County map + hospital points (ED = red, CAH = orange). Top 15 counties table from `County Score`. Closures list with nearest ED today. | A concrete story at county level. |
 | 6 | **County detail (drillthrough)** | Drillthrough on `county_fips`. Cards for every metric, percentile bars for the 8 score components vs national median. | Why is this county scored this way? |
 | 7 | **Methodology** | Text boxes: sources, score definition, care desert definition, limitations, refresh date. | Can I trust this? |

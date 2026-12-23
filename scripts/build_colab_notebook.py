@@ -1,5 +1,5 @@
 """
-Builds notebooks/colab_duckdb_pipeline_v9.ipynb from sql/duckdb/*.sql and
+Builds notebooks/colab_duckdb_pipeline_v10.ipynb from sql/duckdb/*.sql and
 scripts/duckdb_pipeline.py, so the notebook is one self-contained file
 (nothing to upload but the notebook) and never drifts from the repo.
 
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "notebooks" / "colab_duckdb_pipeline_v9.ipynb"
+OUT = ROOT / "notebooks" / "colab_duckdb_pipeline_v10.ipynb"
 WORK = "/content/rural-health-pipeline"
 
 
@@ -49,14 +49,14 @@ cells = [
 Runs the whole warehouse inside Colab with **DuckDB**, an in-process SQL database. No server, no login, no firewall. Works from an iPad.
 
 **Before you start:** have a Google Drive folder `MyDrive/rural-health-data/`. Staging CSVs from `scripts/download_data.py` go in its `staging/` folder
-(`county_gazetteer, zcta_gazetteer, rucc, hospital_general, hpsa, acs_county, closures` `.csv`). Any that are missing are downloaded in step 3.
+(`county_gazetteer, zcta_gazetteer, rucc, hospital_general, hpsa, acs_county, closures, block_group` `.csv`). Any that are missing are downloaded in step 3.
 
 **How to run:** tap **Runtime > Run all** and allow Google Drive access when asked. Normal times: step 2 under 1 min; step 3 about 3 to 8 min the first time (acs_county downloads about 1 GB of Census files and prints MB as it goes), 0 s after that; step 3b waits for you if it shows **Choose Files**; step 6 (the SQL pipeline) 1 to 2 min.
 A step with no new output for 5 minutes is stuck: tap **Runtime > Interrupt execution** and send a screenshot.
 
 **What you get in Drive, in `MyDrive/rural-health-data/powerbi_export/`:**
 - 7 CSVs for Power BI (one per table in `powerbi/report_spec.md`)
-- `qa/` with the data quality results and the 9 findings queries
+- `qa/` with the data quality results and the 11 findings queries
 - `rural_health.duckdb`, the whole database, to reopen later
 """),
     md("## 1. Settings\nChange `DEEP_DIVE_STATE` to run the deep dive for another state."),
@@ -88,7 +88,7 @@ DRIVE_STAGING = BASE / 'staging'
 DRIVE_RAW = BASE / 'raw'            # put files you download by hand here
 DRIVE_STAGING.mkdir(exist_ok=True)
 DRIVE_RAW.mkdir(exist_ok=True)
-NEEDED = ['county_gazetteer', 'zcta_gazetteer', 'rucc', 'hospital_general', 'hpsa', 'acs_county', 'closures']
+NEEDED = ['county_gazetteer', 'zcta_gazetteer', 'rucc', 'hospital_general', 'hpsa', 'acs_county', 'closures', 'block_group']
 WORK = Path('{WORK}')
 (WORK / 'sql').mkdir(parents=True, exist_ok=True)
 
@@ -145,6 +145,8 @@ SOURCES = {
                                   ('BCD_HPSA_FCT_DET_MH.csv', ['hpsa_fct_det_mh'])],
                          'https://data.hrsa.gov/data/download',
                          'Shortage Areas > HPSA Primary Care and HPSA Mental Health (CSV)'),
+    'block_group':      ('blockgroups', [], 'https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html',
+                         '2020 Centers of Population by Block Group, whole United States'),
     'acs_county':       ('acs', [], 'https://api.census.gov/data/key_signup.html',
                          'Not a file. Re-run this cell first. If it still fails, get a free Census API key on this page (sent by email), '
                          'paste it into CENSUS_API_KEY in step 1, and Run all again.'),
@@ -367,6 +369,8 @@ The next cells write the repo's SQL scripts (`sql/duckdb/`) and the Python runne
 cells.append(mkdirs())
 for f in sorted((ROOT / "sql" / "duckdb").glob("*.sql")):
     cells.append(writefile(f"{WORK}/sql/{f.name}", f))
+for name in ("hospital_locations", "er_corrections"):   # reference data always comes from the repo, not from Drive
+    cells.append(writefile(f"/content/staging/{name}.csv", ROOT / "data" / "reference" / f"{name}.csv"))
 cells.append(writefile(f"{WORK}/duckdb_pipeline.py", ROOT / "scripts" / "duckdb_pipeline.py"))
 
 cells += [
