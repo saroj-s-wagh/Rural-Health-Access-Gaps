@@ -1,6 +1,6 @@
 # Rural Health Access Gaps USA
 
-Live dashboard: https://claude.ai/artifact/814cwQLmmpWaQzZoSRpGCB
+Live dashboard: https://saroj-s-wagh.github.io/Rural-Health-Access-Gaps-USA/
 
 **Where are rural Americans losing access to care, and who is most affected?**
 
@@ -73,7 +73,7 @@ The same logic is written twice: `sql/duckdb/` (runs in Colab) and `sql/` (T-SQL
 
 ## Interactive dashboard
 
-A web dashboard built from the saved query results in [docs/results/](docs/results/) shows the headline numbers, a county map (miles to the nearest ER, or care-desert counties, with zoom to any state), ER distance by county type, a ranking of every state (with a lower-48 view), care-desert counties by state, the Texas top 15 and the data limitations. The map and state ranking use `county_access_profile.csv` and `state_summary.csv` from the pipeline export; county outlines come from the us-atlas package (Census 2017 boundaries), so Connecticut's planning regions, two newer Alaska census areas and Puerto Rico are counted in totals but not drawn. It runs in any browser, including Safari on an iPad: open the [live dashboard](https://claude.ai/artifact/814cwQLmmpWaQzZoSRpGCB), tap a bar or a county to see its details, and use the buttons above a chart to switch views. Every figure links back to the CSV it came from.
+A web dashboard built from the saved query results in [docs/results/](docs/results/) shows the headline numbers, a county map (miles to the nearest ER, or care-desert counties, with zoom to any state), ER distance by county type, a ranking of every state (with a lower-48 view), care-desert counties by state, the Texas top 15 and the data limitations. The map and state ranking use `county_access_profile.csv` and `state_summary.csv` from the pipeline export; county outlines come from the us-atlas package (Census 2017 boundaries), so Connecticut's planning regions, two newer Alaska census areas and Puerto Rico are counted in totals but not drawn. It runs in any browser, including Safari on an iPad: open the [live dashboard](https://saroj-s-wagh.github.io/Rural-Health-Access-Gaps-USA/), tap a bar or a county to see its details, and use the buttons above a chart to switch views. The page is plain HTML and JavaScript (D3) in [docs/](docs/), and it reads its numbers directly from the CSVs in `docs/results/`.
 
 
 
@@ -124,7 +124,7 @@ rural-health-access-gaps/
 │   ├── duckdb/         01-06 DuckDB scripts (used by the notebook)
 │   └── *.sql           00-07 T-SQL scripts for SQL Server / Azure SQL
 ├── powerbi/            .pbix and report spec
-└── docs/               sources, methodology, findings, screenshots
+└── docs/               live dashboard (index.html, dashboard/), sources, methodology, findings, results
 ```
 
 ## Limitations
