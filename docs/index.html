@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rural Healthcare Access Gaps</title>
+<meta name="description" content="Interactive county map and charts showing how far rural Americans live from an emergency room.">
+<meta property="og:title" content="Rural Healthcare Access Gaps">
+<meta property="og:description" content="Interactive county map and charts showing how far rural Americans live from an emergency room.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saroj-s-wagh.github.io/Rural-Health-Access-Gaps-USA/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b64be'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="dashboard/style.css">
+</head>
+<body>
+<div class="ra" id="top">
+  <header id="intro">
+    <h1>Rural Healthcare Access Gaps</h1>
+    <p class="ra-sub">About <b data-draw="kpi-far-short">—</b> rural Americans live more than 30 miles from the nearest ER, measured in a straight line. In <b data-draw="top-state">—</b>, <b data-draw="top-state-pct">—</b> of rural residents are that far out, the highest share of any state.</p>
+    <p class="ra-sub">Corrected December 23, 2026. The first version said 1.3 million because it counted everyone in a county whose center was far from an ER. People are now counted by neighborhood, with a more complete ER list.</p>
+  </header>
+
+  <section class="ra-kpis" id="kpis">
+    <div class="ra-card" id="kpi-far">
+      <div class="ra-kpi-label">Rural residents more than 30 miles from an ER</div>
+      <div class="ra-kpi-value" data-draw="kpi-far">—</div>
+      <div class="ra-kpi-note"><span data-draw="kpi-far-pct">—</span> of the rural population</div>
+    </div>
+    <div class="ra-card" id="kpi-deserts">
+      <div class="ra-kpi-label">Care desert counties</div>
+      <div class="ra-kpi-value" data-draw="kpi-deserts">—</div>
+      <div class="ra-kpi-note">Rural counties with no ER within 30 miles of the county center and a primary care shortage. Found in <span data-draw="kpi-states">—</span> states.</div>
+    </div>
+    <div class="ra-card" id="kpi-people">
+      <div class="ra-kpi-label">Population of care desert counties</div>
+      <div class="ra-kpi-value" data-draw="kpi-people">—</div>
+      <div class="ra-kpi-note">Everyone living in those counties. <span data-draw="kpi-desert-far">—</span> of them live more than 30 miles from an ER.</div>
+    </div>
+    <div class="ra-card" id="kpi-miles">
+      <div class="ra-kpi-label">Average miles to nearest ER, remote rural counties</div>
+      <div class="ra-kpi-value" data-draw="kpi-miles">—</div>
+      <div class="ra-kpi-note">Metro counties: <span data-draw="kpi-miles-metro">—</span> miles. Both are averages over residents.</div>
+    </div>
+  </section>
+
+  <section class="ra-card" id="card-map">
+    <h2>Distance to the nearest ER, by county</h2>
+    <p class="ra-cap">Straight-line miles from the center of each county to the closest hospital with an emergency department. Switch to Care deserts to see which rural counties qualify. Tap a county for details, including how many of its residents live more than 30 miles from an ER, or choose a state to zoom in.</p>
+    <div class="ra-maptools">
+      <div class="ra-seg" role="group" aria-label="Map shows">
+        <button type="button" data-ra-map="miles" aria-pressed="true">Miles to nearest ER</button>
+        <button type="button" data-ra-map="desert" aria-pressed="false">Care deserts</button>
+      </div>
+      <select class="ra-select" data-draw="map-state" aria-label="Zoom to state"></select>
+    </div>
+    <div class="ra-legend" data-ra-legend="miles" aria-hidden="true"><span><i class="ra-sw-q0"></i>Under 10 mi</span><span><i class="ra-sw-q1"></i>10 to 20</span><span><i class="ra-sw-q2"></i>20 to 30</span><span><i class="ra-sw-q3"></i>30 to 50</span><span><i class="ra-sw-q4"></i>50+ mi</span></div>
+    <div class="ra-legend" data-ra-legend="desert" aria-hidden="true" hidden><span><i class="ra-sw-1"></i>Care desert</span><span><i class="ra-sw-m"></i>Other rural</span><span><i class="ra-sw-metro"></i>Metro</span></div>
+    <div class="ra-map" data-draw="map" role="img" aria-label="Map of US counties shaded by miles to the nearest emergency room"></div>
+    <p class="ra-cap" style="margin: var(--gap-sm) 0 0">Alaska and Hawaii are moved and resized to fit. A few newer county units aren't drawn (see Notes and limitations below).</p>
+  </section>
+
+  <section class="ra-grid" id="rurality">
+    <div class="ra-card" id="card-distance">
+      <h2>Average distance to nearest ER, by county type</h2>
+      <p class="ra-cap">Straight-line miles from where residents live to the closest emergency department, averaged over all residents.</p>
+      <div class="ra-chart" data-draw="chart-distance" role="img" aria-label="Bar chart of average miles to the nearest ER by county type"></div>
+    </div>
+    <div class="ra-card" id="card-dual">
+      <h2>Counties with both a primary care and a mental health shortage</h2>
+      <p class="ra-cap">A county is counted if any part of it, or any population group in it, has a shortage (HPSA) designation. This counts counties, not people, so it runs high.</p>
+      <div class="ra-chart" data-draw="chart-dual" role="img" aria-label="Bar chart of the share of counties with dual shortage designations by county type"></div>
+    </div>
+  </section>
+
+  <section class="ra-card" id="card-rurality-table">
+    <h2>Summary by county type</h2>
+    <div class="ra-tablewrap">
+      <table>
+        <thead><tr>
+          <th>County type</th>
+          <th>Counties</th>
+          <th>Population</th>
+          <th>Miles to ER</th>
+          <th>Pop. in primary care HPSA</th>
+          <th>Uninsured</th>
+          <th>Age 65+</th>
+        </tr></thead>
+        <tbody data-draw="table-rurality"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ra-card" id="card-states">
+    <h2>Rural residents more than 30 miles from an ER, by state</h2>
+    <p class="ra-cap">People are counted by neighborhood (Census block group). Alaska is far above the rest, so use Lower 48 to compare the other states.</p>
+    <div class="ra-maptools">
+      <div class="ra-seg" role="group" aria-label="States shown">
+        <button type="button" data-ra-states="all" aria-pressed="true">All states</button>
+        <button type="button" data-ra-states="l48" aria-pressed="false">Lower 48 only</button>
+      </div>
+      <div class="ra-seg" role="group" aria-label="Measure">
+        <button type="button" data-ra-smetric="pct" aria-pressed="true">Share of rural residents</button>
+        <button type="button" data-ra-smetric="people" aria-pressed="false">Number of people</button>
+      </div>
+    </div>
+    <div class="ra-chart" data-draw="chart-states" role="img" aria-label="Bar chart ranking states by rural residents more than 30 miles from an ER"></div>
+    <button type="button" class="ra-more" data-ra-more aria-expanded="false"><span data-ra-more-label="less">Show all states</span><span data-ra-more-label="more" hidden>Show top 15</span></button>
+  </section>
+
+  <section class="ra-card" id="card-deserts">
+    <h2>Care desert counties by state</h2>
+    <p class="ra-cap">Texas has the most care desert counties. Alaska has the most people living in them, and the most who live more than 30 miles from an ER.</p>
+    <div class="ra-seg" role="group" aria-label="Measure">
+      <button type="button" data-ra-desert="care_desert_counties" aria-pressed="true">Counties</button>
+      <button type="button" data-ra-desert="county_population" aria-pressed="false">Population</button>
+      <button type="button" data-ra-desert="people_over_30mi" aria-pressed="false">Residents 30+ miles from an ER</button>
+    </div>
+    <div class="ra-chart" data-draw="chart-deserts" role="img" aria-label="Bar chart of care-desert counties by state"></div>
+  </section>
+
+  <section class="ra-grid" id="deep">
+    <div class="ra-card" id="card-texas">
+      <h2>Texas: top 15 counties by Access Gap Score</h2>
+      <p class="ra-cap">The score runs from 0 to 100 and averages 8 indicators with equal weight. I built it for this project, so it isn't an official measure. All 15 counties are in the top fifth nationally.</p>
+      <div class="ra-legend" aria-hidden="true"><span><i class="ra-sw-0"></i>Remote rural</span><span><i class="ra-sw-1"></i>Metro-adjacent rural</span><span><i class="ra-sw-2"></i>Metro</span></div>
+      <div class="ra-chart" data-draw="chart-texas" role="img" aria-label="Bar chart of the top 15 Texas counties by access gap score, colored by county type"></div>
+    </div>
+    <div class="ra-card" id="card-compare">
+      <h2>Care desert counties vs. other rural counties</h2>
+      <p class="ra-cap">Averages of county-level rates, with every county counted equally. Weighted by population, the uninsured gap holds (<span data-draw="w-c-pct_uninsured">—</span> vs. <span data-draw="w-o-pct_uninsured">—</span>) but the age 65+ gap nearly disappears (<span data-draw="w-c-pct_65_plus">—</span> vs. <span data-draw="w-o-pct_65_plus">—</span>).</p>
+      <div class="ra-legend" aria-hidden="true"><span><i class="ra-sw-1"></i><span>Care desert (<span data-draw="n-desert">—</span> counties)</span></span><span><i class="ra-sw-m"></i><span>Other rural (<span data-draw="n-other">—</span> counties)</span></span></div>
+      <div class="ra-chart" data-draw="chart-compare" role="img" aria-label="Paired bar chart comparing uninsured, age 65 plus and poverty rates in care-desert and other rural counties"></div>
+      <p class="ra-cap" style="margin-top: var(--gap-md); margin-bottom: 0">Median household income averages <b data-draw="inc-desert">—</b> in care desert counties and <b data-draw="inc-other">—</b> in other rural counties.</p>
+    </div>
+  </section>
+
+  <section class="ra-card ra-lim" id="limitations">
+    <h2>Notes and limitations</h2>
+    <ul>
+      <li><b>Hospital closures aren't included yet.</b> The closure list was empty for this run, so every county shows zero. Some rankings will shift once it's added.</li>
+      <li><b>Shortage flags are set at the county level.</b> If any part of a county, or any group within it, has a shortage designation, the whole county is flagged.</li>
+      <li><b>The number of people is an estimate.</b> Everyone in a neighborhood is placed at its center. Moving the 30-mile cutoff by 2 miles gives <span data-draw="cut-32">—</span> at 32 miles and <span data-draw="cut-28">—</span> at 28.</li>
+      <li><b>A few ERs may still be missing.</b> The Medicare list leaves out ERs that share another hospital's license. I checked every hospital only in North Carolina, so other states may have gaps. <span data-draw="dq-nocoord">—</span> listed ERs had no location and were left out.</li>
+      <li><b>Distances are straight lines.</b> Actual drives are longer. The map, the care desert flag and the Access Gap Score measure from one point per county, which is roughest in large Western and Alaska counties.</li>
+      <li><b>The map uses 2017 county boundaries.</b> Connecticut's planning regions, Chugach and Copper River in Alaska, and Puerto Rico aren't drawn, but they're still counted in the totals.</li>
+    </ul>
+    <details id="dq-details">
+      <summary>Data quality checks for this run</summary>
+      <div class="ra-tablewrap">
+        <table>
+          <thead><tr>
+            <th>Check</th>
+            <th>Rows flagged</th>
+            <th>Threshold</th>
+            <th>Status</th>
+          </tr></thead>
+          <tbody data-draw="table-dq"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <p class="ra-foot">Data: CMS hospital list (October 2026 release, with corrections), HRSA shortage areas (downloaded December 2026), Census population and insurance estimates (ACS 2019 to 2023), Census block groups (2020), USDA Rural-Urban Continuum Codes (2023) and Census Gazetteer files (2024). Rural means RUCC codes 4 through 9. Processed with DuckDB, December 2026.</p>
+  <p class="ra-foot">Built by Saroj Wagh. <a href="https://github.com/saroj-s-wagh/Rural-Health-Access-Gaps-USA">Code and methods on GitHub</a> · <a href="https://github.com/saroj-s-wagh/Rural-Health-Access-Gaps-USA/tree/main/docs/results">The data behind every chart</a></p>
+</div>
+
+<script src="dashboard/d3.min.js"></script>
+<script src="dashboard/data.js"></script>
+<script src="dashboard/charts.js"></script>
+</body>
+</html>
